@@ -22,6 +22,7 @@ import importlib.metadata as md
 import json
 import os
 import platform
+import re
 import subprocess
 import sys
 import tarfile
@@ -142,7 +143,8 @@ rc_tests, l_tests = correr(['-m', 'pytest', '-v', '-p', 'no:cacheprovider',
 rc_verif, l_verif = correr(['scripts/verificar_resultados.py', '--salida', str(OUTPUT_DIR)],
                            'verificar_resultados.txt')
 # Las 12 pruebas originales del prototipo (las que cita el informe) van dentro de la suite completa.
-originales = [l for l in l_tests if 'tests/test_prototipo.py::' in l]
+originales = [l for l in l_tests
+              if re.match(r'^tests/test_prototipo\.py::\S+(\[.*\])? (PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS)', l)]
 originales_ok = sum(1 for l in originales if ' PASSED' in l)
 print(f'Pruebas originales del prototipo: {originales_ok} de {len(originales)} pasan', flush=True)
 
