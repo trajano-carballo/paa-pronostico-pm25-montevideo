@@ -5,5 +5,3 @@ El proyecto se desarrolló de forma conjunta: las decisiones metodológicas, la 
 | Integrante | Trabajo conjunto | Tareas en las que se especializó |
 |---|---|---|
 | César Carballo | Decisiones metodológicas, revisión de resultados y presentaciones | Desarrollo y cierre de los notebooks 01 a 08, explicación de cada etapa al resto del equipo y organización del repositorio |
-
-(Las filas de Gael y Bruno las agregan ellos desde su cuenta.)
