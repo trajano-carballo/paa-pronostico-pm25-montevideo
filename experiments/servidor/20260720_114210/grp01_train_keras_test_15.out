@@ -1,0 +1,68 @@
+=================================
+ Entrenamiento enviado por Slurm
+ Grupo: grp01
+ Host: lidia
+ Job ID: 15
+ Script: train_keras_test.py
+ Workspace: /srv/data-platform/grp01/workspace
+ Outputs: /data/models/grp01
+ Imagen: /opt/apptainer-images/tensorflow_ngc_24.04_tf2_py3_mlcv.sif
+ Partición: gpu
+ GPU solicitada: gpu:1
+ CPUs asignadas: 4
+ Memoria solicitada: 12G
+ Tiempo máximo: 02:00:00
+ CUDA_VISIBLE_DEVICES: 0
+ Inicio: lun 20 jul 2026 11:42:02 -03
+=================================
+Mon Jul 20 11:42:02 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 590.48.01              Driver Version: 590.48.01      CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L4                      Off |   00000000:43:00.0 Off |                    0 |
+| N/A   44C    P8             16W /   72W |       0MiB /  23034MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2026-07-20 11:42:03.648549: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-07-20 11:42:04.410855: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9373] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-07-20 11:42:04.412433: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-07-20 11:42:04.578042: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1534] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-07-20 11:42:04.890678: I tensorflow/core/platform/cpu_feature_guard.cc:183] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+TensorFlow: 2.15.0
+GPUs disponibles: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+2026-07-20 11:42:10.575735: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1926] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 20573 MB memory:  -> device: 0, name: NVIDIA L4, pci bus id: 0000:43:00.0, compute capability: 8.9
+NumPy: 1.24.4
+Pandas: 1.5.3
+Scikit-learn: 1.2.0
+OpenCV: 4.11.0
+Epoch 1/3
+2026-07-20 11:42:12.708923: I external/local_xla/xla/service/service.cc:168] XLA service 0x7f116dd342c0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+2026-07-20 11:42:12.708963: I external/local_xla/xla/service/service.cc:176]   StreamExecutor device (0): NVIDIA L4, Compute Capability 8.9
+2026-07-20 11:42:12.728973: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+2026-07-20 11:42:12.773849: I external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:467] Loaded cuDNN version 90100
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1784558532.879804 1570570 device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+ 1/32 [..............................] - ETA: 1:08 - loss: 0.1964 - mae: 0.376829/32 [==========================>...] - ETA: 0s - loss: 0.1261 - mae: 0.2896  32/32 [==============================] - 2s 2ms/step - loss: 0.1236 - mae: 0.2874
+Epoch 2/3
+ 1/32 [..............................] - ETA: 0s - loss: 0.0926 - mae: 0.251930/32 [===========================>..] - ETA: 0s - loss: 0.0953 - mae: 0.258932/32 [==============================] - 0s 2ms/step - loss: 0.0948 - mae: 0.2574
+Epoch 3/3
+ 1/32 [..............................] - ETA: 0s - loss: 0.0883 - mae: 0.266531/32 [============================>.] - ETA: 0s - loss: 0.0908 - mae: 0.254532/32 [==============================] - 0s 2ms/step - loss: 0.0907 - mae: 0.2541
+Modelo, gráfico y métricas guardados en: /outputs/runs/20260720_114210
+=================================
+ Entrenamiento finalizado
+ Fin: lun 20 jul 2026 11:42:14 -03
+ Resultados en: /data/models/grp01
+=================================

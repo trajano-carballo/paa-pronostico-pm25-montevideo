@@ -1,0 +1,2 @@
+run_id=20260720_114210
+output_dir=/outputs/runs/20260720_114210

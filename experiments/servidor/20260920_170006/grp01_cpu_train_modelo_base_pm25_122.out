@@ -1,0 +1,49 @@
+=================================
+ Trabajo CPU enviado por Slurm
+ Grupo: grp01
+ Host: lidia
+ Job ID: 122
+ Script: train_modelo_base_pm25.py
+ Workspace: /srv/data-platform/grp01/workspace
+ Outputs: /data/models/grp01
+ Imagen: /opt/apptainer-images/tensorflow_ngc_24.04_tf2_py3_mlcv.sif
+ Partición: cpu
+ CPUs asignadas: 4
+ Memoria solicitada: 12G
+ Tiempo máximo: 04:00:00
+ Inicio: dom 20 sep 2026 17:00:01 -03
+=================================
+Límites de paralelismo CPU:
+OMP_NUM_THREADS=1
+OPENBLAS_NUM_THREADS=1
+MKL_NUM_THREADS=1
+NUMEXPR_NUM_THREADS=1
+LOKY_MAX_CPU_COUNT=4
+=================================
+CPU affinity dentro del batch antes de srun:
+pid 884672's current affinity list: 0,1,12,13
+cpu-bind=MASK - lidia, task  0  0 [884691]: mask 0x3003 set
+Entrenamiento iniciado
+Carpeta de resultados: /outputs/runs/20260920_170006
+Cargando datos...
+Maroñas: 21024 filas | Museo: 3480 filas
+Backtesting rolling 2024-2025...
+Backtesting: (192, 6)
+                 MAE    RMSE         n
+modelo                                
+SGD           10.634  18.652  196080.0
+persistencia  11.211  23.219  196080.0
+Entrenando modelo final...
+Validando en 2026 (temporal y espacial)...
+                                           MAE    RMSE        n
+validacion                 modelo                              
+espacial (Museo Romántico) SGD           7.596  12.233  81372.0
+                           persistencia  6.208  15.373  81372.0
+temporal (Maroñas)         SGD           9.387  16.280  83124.0
+                           persistencia  9.307  19.986  83124.0
+Entrenamiento finalizado
+=================================
+ Trabajo CPU finalizado
+ Fin: dom 20 sep 2026 17:00:23 -03
+ Resultados en: /data/models/grp01
+=================================

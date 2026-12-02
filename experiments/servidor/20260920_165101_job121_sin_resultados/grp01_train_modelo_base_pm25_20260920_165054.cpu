@@ -1,0 +1,4 @@
+GROUP_ID=grp01
+SCRIPT_NAME=train_modelo_base_pm25.py
+REQUESTED_AT=20260920_165054
+ACTION=submit_cpu
