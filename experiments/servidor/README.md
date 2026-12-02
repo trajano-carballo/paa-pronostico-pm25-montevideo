@@ -69,7 +69,7 @@ dashboard lo importa y llama a `mostrar_pronostico()` (líneas ≈17–27 y ≈1
     numpy 1.x o pandas 1.x. Los paquetes del job están en una carpeta aparte y no modifican los de la imagen: esos paquetes piden numpy 1.x, y el job usa numpy 2.2.6 solo dentro de su propia carpeta.
   - Python muestra `AttributeError: _ARRAY_API not found` al importar `pyarrow` (el de la imagen, compilado con NumPy 1.x)
     desde pandas. El aviso no impidió que las pruebas y la verificación terminaran bien (`resultado=OK`). Las corridas siguientes instalan un `pyarrow` compatible
-    con NumPy 2 en la carpeta del job para evitar el aviso.
+    con NumPy 2 (`pyarrow>=16`) en la carpeta del job para evitar el aviso. Esa mejora se probó en local; **falta confirmarla en el servidor** (Python 3.10) en la próxima corrida.
   - xgboost avisa que la versión (3.2.0) difiere de la del entrenamiento (3.4.1), como se esperaba.
 - **Primer intento (job 141):** falló por permisos al crear `/work/train/.repo_pm25`. Las corridas siguientes
   guardan el código y los paquetes en `/outputs/` (ver `instrucciones_servidor.md`).

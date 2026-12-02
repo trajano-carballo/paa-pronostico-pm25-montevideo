@@ -17,9 +17,18 @@ Se usa el mismo mecanismo que en los jobs anteriores del grupo (ver
 
 La imagen trae **Python 3.10**, y xgboost 3.4.1 exige 3.12. Por eso el script instala, solo si
 faltan, **xgboost-cpu 3.2.0** (la misma versión que usa el dashboard del servidor),
-scikit-learn 1.6.1, skforecast 0.24.0 y pytest. Los instala en una carpeta propia del workspace
-(`/app/train/.libs_pm25`), sin tocar los paquetes de la imagen ni los de otros trabajos. Con
-xgboost 3.2.0 se verificó que las predicciones son idénticas (`tests/resultados/README.md`).
+scikit-learn 1.6.1, skforecast 0.24.0, pytest y un **pyarrow compatible con NumPy 2** (el de la
+imagen está compilado con NumPy 1.x y daba el aviso `_ARRAY_API not found` en el job 142). Los
+instala en una carpeta propia, **`/app/train/outputs/.libs_pm25`**, sin tocar los paquetes de la
+imagen ni los de otros trabajos. Con xgboost 3.2.0 se verificó que las predicciones son
+idénticas (`tests/resultados/README.md`).
+
+**Permisos:** el código del repo (`.repo_pm25`) y los paquetes (`.libs_pm25`) se guardan dentro de
+`/app/train/outputs/` (en el job: `/outputs/`), la misma carpeta donde el job ya escribe sus
+resultados. No hace falta crear carpetas ni cambiar permisos. En la primera corrida con esta versión
+del script se instalan los paquetes de nuevo (unos minutos). El job 141 había fallado porque
+`/work/train/.repo_pm25` no se podía crear; las carpetas que se crearon a mano en `/work/train/`
+ya no se usan.
 
 El script baja el código del repo desde GitHub en un commit fijo: el del tag
 `v1.0-entrega-final` o, si todavía no existe, el último de `main`. Así queda registrado qué
@@ -70,12 +79,14 @@ cat /app/train/outputs/runs/<FECHA_HORA>/run_info.txt
 
 | Archivo | Contenido |
 |---|---|
-| `run_info.txt` | fecha de inicio y fin, usuario, nodo, job, Python y versiones, ref y commit, SHA-256 de la configuración y del modelo, semilla y resultado |
+| `run_info.txt` | fecha de inicio y fin, usuario (si `USER` está vacío, el nombre del uid, el uid o `grp01`), uid, nodo, job, ruta del log de Slurm (`slurm_log_file`), `cuda_visible_devices`, Python y versiones, ref y commit, SHA-256 de la configuración y del modelo, semilla y resultado |
 | `pytest.txt`, `junit.xml` | salida de las pruebas |
 | `verificar_resultados.txt`, `verificacion.json` | métricas recalculadas vs. informe |
 | `pip_freeze.txt`, `modelo_final.json` | paquetes usados y configuración |
 
-Tiene que decir `resultado=OK`. Si dice `FALLA`, **no cambies nada**: traé la carpeta igual y
+Tiene que decir `resultado=OK`, `pytest_originales_prototipo=12 de 12 pasan` y
+`verificacion_resumen=RESULTADO: TODO COINCIDE`. Si `usuario=` no muestra tu nombre, no pasa nada: el
+responsable es el grupo grp01 (quien lanzó el job). Si dice `FALLA`, **no cambies nada**: traé la carpeta igual y
 avisale al equipo con `pytest.txt` y `verificar_resultados.txt`.
 
 ## 5. Traer las evidencias al repo
