@@ -53,6 +53,20 @@ def test_modelo_cargado_coincide_con_la_configuracion(rec):
         assert params[k] == v
 
 
+def test_src_sklearn_distinto_falla():
+    from pm25.modelo import verificar_versiones
+    cfg = cargar_config()
+    with pytest.raises(RuntimeError, match="Versiones distintas"):
+        verificar_versiones({**cfg, "versiones": {**cfg["versiones"], "sklearn": "0.0.0"}})
+
+
+def test_src_xgboost_distinto_solo_avisa():
+    from pm25.modelo import verificar_versiones
+    cfg = cargar_config()
+    with pytest.warns(UserWarning, match="xgboost"):
+        verificar_versiones({**cfg, "versiones": {**cfg["versiones"], "xgboost": "0.0.0"}})
+
+
 def test_modelo_inexistente_falla(tmp_path):
     with pytest.raises(FileNotFoundError):
         cargar_modelo(tmp_path / "no_existe.joblib")
