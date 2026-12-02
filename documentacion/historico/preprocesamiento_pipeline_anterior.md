@@ -1,3 +1,11 @@
+> **Documento histórico, reemplazado.** Describe el pipeline de preprocesamiento anterior
+> (outliers de validez y outliers contextuales). Ya no se usa. El criterio final es el
+> **top-coding de la serie minutal en 1000 µg/m³**: el sensor de Curva de Maroñas no está
+> calibrado por encima de ese valor, y la Intendencia confirmó que los picos no eran
+> datos inválidos, así que no se descartan, se limitan. Ver
+> [`documentacion/preprocesamiento.md`](../preprocesamiento.md) y el notebook
+> `notebooks/01_preprocesamiento.ipynb` (secciones 3 y 4).
+
 # Guía de preprocesamiento
 
 Decisiones metodológicas para transformar los datos crudos de `data/raw/` en el
@@ -333,4 +341,4 @@ período. Fijar el dataset en el repositorio elimina esa variabilidad como fuent
 de discrepancias entre resultados.
 
 El detalle de columnas, unidades y criterios de calidad de cada archivo está en
-[`data/raw/datos_originales_reporte.md`](../data/raw/datos_originales_reporte.md).
+[`data/raw/datos_originales_reporte.md`](../../data/raw/datos_originales_reporte.md).

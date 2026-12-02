@@ -1,0 +1,13 @@
+estación,versión,modelo,MAE,RMSE,mejora MAE (%),mejora RMSE (%),casos
+Curva de Maroñas,top-coding,XGB + meteo (final),6.8438,13.7217,26.5093,32.5449,78840
+Curva de Maroñas,top-coding,Lineal + hora,8.2887,15.7686,10.9939,22.4826,78840
+Curva de Maroñas,top-coding,Persistencia estacional,9.3125,20.342,0.0,0.0,78840
+Curva de Maroñas,crudo,XGB + meteo (final),6.9123,13.9074,25.8164,31.7254,78840
+Curva de Maroñas,crudo,Lineal + hora,8.3117,15.7989,10.7982,22.4394,78840
+Curva de Maroñas,crudo,Persistencia estacional,9.3179,20.3698,0.0,0.0,78840
+Museo Romántico,top-coding,XGB + meteo (final),5.6603,10.4925,10.9255,34.3516,74094
+Museo Romántico,top-coding,Lineal + hora,6.5583,12.2532,-3.205,23.3359,74094
+Museo Romántico,top-coding,Persistencia estacional,6.3546,15.9829,0.0,0.0,74094
+Museo Romántico,crudo,XGB + meteo (final),5.7261,10.5516,9.8901,33.9819,74094
+Museo Romántico,crudo,Lineal + hora,6.5796,12.259,-3.5398,23.2994,74094
+Museo Romántico,crudo,Persistencia estacional,6.3546,15.9829,0.0,0.0,74094

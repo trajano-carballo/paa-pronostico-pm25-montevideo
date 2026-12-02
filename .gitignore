@@ -1,0 +1,10 @@
+# Carpeta de paso con material entrante: nunca se versiona
+_entrantes/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/

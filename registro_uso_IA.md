@@ -6,9 +6,15 @@ El equipo **sí utilizó** herramientas de inteligencia artificial generativa du
 
 No se comparten con estas herramientas datos personales, sensibles, confidenciales ni restringidos. Las consultas al data warehouse se formulan sobre agregados estadísticos (cobertura, conteos, promedios), sin incluir información identificable de personas.
 
-## Herramienta utilizada
+## Herramientas utilizadas
 
-- **Claude** (Anthropic)
+Coinciden con la declaración de uso de IA del informe final (`documentacion/informe_final.pdf`):
+
+| Herramienta | Proveedor | Modelo o versión | Uso declarado en el informe |
+|---|---|---|---|
+| ChatGPT | OpenAI | GPT-5.6 Sol | TODO: en el informe la fila dice "Completar aquí para qué usó cada IA generativa" |
+| Gemini | Google | Gemini Notebook | Ayuda con la redacción y la organización de párrafos |
+| Claude | Anthropic | Claude Opus 5.5 y Claude Sonnet 5.5 (incluye Claude Code) | Revisión de código y de cálculos; desarrollo de la prueba de sensibilidad, del módulo de pronóstico del dashboard y de sus pruebas; revisión y sugerencias de redacción del informe |
 
 ## Criterio general de uso
 
@@ -37,6 +43,208 @@ Las decisiones metodológicas del proyecto —formulación del problema, selecci
 > Hay que ajustar el cronograma según el comentario del tutor: en agosto la aprobación, planificación y verificación de recursos; en septiembre la preparación de datos, el protocolo de evaluación y las líneas base; en octubre el backtesting de los modelos, la selección y evaluación, y la integración del prototipo; en noviembre las correcciones, la documentación definitiva y la preparación de la defensa. Estas son las fechas oficiales de los entregables del curso, incorporalas a la tabla.
 
 **Respuesta (resumen):** la herramienta propuso una tabla de cronograma con una fila por actividad, marcando el mes correspondiente y agregando en la columna de hito las fechas oficiales de los cuatro entregables y las dos presentaciones intermedias del curso.
+
+**Uso dado:** TODO
+
+**Cómo se verificó:** TODO
+
+---
+
+## Usos pendientes de registrar
+
+Cada entrada tiene que llevar: fecha, herramienta y modelo, **prompt literal**, respuesta
+(resumen fiel o extracto), uso dado y cómo se verificó. Se completan con los exports de los
+chats. No se reconstruyen de memoria.
+
+### TODO — ChatGPT (OpenAI, GPT-5.6 Sol)
+
+- **Falta:** export de los chats y, en el informe, qué se hizo con esta herramienta.
+- **Quién lo aporta:** el integrante que la usó.
+
+### TODO — Gemini (Google, Gemini Notebook)
+
+- **Uso declarado en el informe:** ayuda con la redacción y la organización de párrafos.
+- **Falta:** export de los chats con los prompts reales.
+- **Quién lo aporta:** el integrante que la usó.
+
+### TODO — Claude (Anthropic, Claude Opus 5.5 y Claude Sonnet 5.5), chats previos a la entrega final
+
+Usos declarados en el informe, todavía sin entrada propia:
+- revisión de código y de cálculos;
+- desarrollo de la prueba de sensibilidad (notebook 08);
+- desarrollo del módulo de pronóstico del dashboard y de sus pruebas;
+- revisión y sugerencias de redacción del informe (capítulos 3 a 6).
+
+**Falta:** export de esos chats. **Quién lo aporta:** César Carballo.
+
+---
+
+### 2026-12-02 — Puesta a punto del repositorio para la entrega final (Claude Code)
+
+- **Herramienta y modelo:** Claude Code (Anthropic), modelo Claude Opus 5.5 (`claude-opus-5-5`), extensión de VS Code.
+- **Quién la usó:** César Carballo.
+- **Datos compartidos:** el contenido del repositorio y la carpeta de paso `_entrantes/` (notebooks,
+  modelo, resultados, informe y PDF de artículos). No se compartieron datos personales de
+  terceros ni credenciales.
+
+**Prompt (literal):** son dos mensajes. El primero es el documento
+`prompt_claude_code_entrega_final.md`. El segundo es la respuesta a la tabla de inventario
+(Fase 0).
+
+<details>
+<summary>Mensaje 1 — prompt_claude_code_entrega_final.md</summary>
+
+```text
+# Prompt para Claude Code — Puesta a punto del repo para la entrega final (PAA PM2.5)
+
+## Contexto
+
+Este repo es el Proyecto de Aprendizaje Automático (UTEC, LIDIA 2026): pronóstico horario de PM2.5 en Montevideo, t+1 a t+24. Equipo: César Carballo (dueño del repo, cuenta `trajano-carballo`), Gael Paulo y Bruno del Valle. Tutor: Pablo Cuña.
+
+Modelo final: XGBoost recursivo, rezagos 1–24, 48 y 168, hora del día + 6 variables meteorológicas de SUMU. Se entrena con Curva de Maroñas 2024–2025 y se evalúa sin reentrenar en ene–may 2026 (validación temporal: Curva de Maroñas; espacial: Museo Romántico). La configuración congelada está en `configs/modelo_final.json`. Preprocesamiento: top-coding minutal en 1000 µg/m³, hora válida con ≥75 % de registros, interpolación lineal de huecos de hasta 3 h por partición.
+
+`main` no se actualiza desde el 20/10/2026. El tutor pidió:
+1. Repo completo y actualizado, contribuciones identificables por integrante, versión de entrega etiquetada y permisos verificados.
+2. `registro_uso_IA.md` completo (prompts, respuestas, uso y verificación).
+3. Reproducibilidad: README, dependencias e instrucciones de instalación, ejecución y verificación.
+4. Solución final: modelo entrenado, artefactos, prototipo ejecutable sin reentrenar, pruebas de inferencia, notebooks y resultados de la evaluación final temporal y espacial.
+5. Evidencias del servidor institucional con fecha, responsable, código, configuración y resultados.
+6. Coherencia metodológica documentada.
+7. Informe final en .docx y .pdf, trabajos relacionados (o referencias con enlaces si no se pueden redistribuir) y constancia del tutor.
+
+La guía del curso (Entregable 4; apartados 4.1, 4.2, 4.4, 4.5, 5.4, 7 y 10.2) exige además que el repo del PAA se pueda entender y reproducir **sin combinar a mano con el repo del PID**, y que el README diga qué componentes vienen del PID y qué se modificó.
+
+## Material de entrada: `_entrantes/`
+
+Dejé todo en la carpeta `_entrantes/`, **dentro del repo**. Todavía no está en `.gitignore`.
+- **Lo primero que tenés que hacer** es agregar `_entrantes/` a `.gitignore`, para que no se commitee nunca. Es una carpeta de paso: los archivos se copian desde ahí a su lugar definitivo.
+- Contenido actual:
+  - Notebooks finales con outputs (los nombres tienen espacios): `01 preprocesamiento`, `02 Analisis exploratorio de datos`, `03 modelos bases`, `04_seleccion_univariante_pm25`, `05 preprocesamiento_exogenas`, `06 modelos multivariantes`, `07 Evaluacion Final`, `08_Prueba_Sensibilidad`.
+  - Salidas del notebook 07: `predicciones_test_2026.csv` (~22 MB), `modelo_final.joblib`, `modelo_final_info.json`.
+  - Salidas del notebook 08: `sensibilidad_predicciones.csv` (~47 MB), `sensibilidad_metricas_globales.csv`, `sensibilidad_rmse_por_horizonte.csv`.
+  - El informe final en .pdf y .docx.
+  - `papers/`: los PDF de los trabajos relacionados. Los nombres son los de descarga de cada editorial. Qué hacer con cada uno está en la Fase 5.
+- Al copiar los notebooks, renombralos sin espacios, en minúscula y con el número adelante: `01_preprocesamiento.ipynb`, `02_analisis_exploratorio.ipynb`, `03_modelos_base.ipynb`, `04_seleccion_univariante.ipynb`, `05_preprocesamiento_exogenas.ipynb`, `06_modelos_multivariantes.ipynb`, `07_evaluacion_final.ipynb`, `08_prueba_sensibilidad.ipynb`. Reemplazan a los viejos de `notebooks/`.
+- Los CSV de más de 20 MB guardalos comprimidos (`.csv.gz`) y ajustá dónde se leen.
+- **Faltan** estos archivos. Si no aparecen, dejá `TODO` y listalos en el reporte final:
+  - Código del módulo «Pronóstico PM2,5» del dashboard (Streamlit) y sus 12 pruebas del pipeline de inferencia. Llega en una segunda tanda (ver Fase 3).
+  - Constancia de seguimiento del tutor.
+  - Exports de los chats con IA (Claude, ChatGPT, Gemini) para el registro.
+  - `scripts/exportar_datos_originales.py` y `etl/download.py` del PID.
+  - Figura `fig_topcoding_20250320.png` (opcional).
+
+Ya hice a mano estas correcciones en los notebooks. Verificalas y no las rehagas:
+- 01: el archivo que se guarda y se descarga pasó a llamarse `pm25_horario_preprocesado.csv`. En la sección 8, el número de horas interpoladas pasó de 22 a 25.
+- 03: los huecos interpolados dicen "hasta 3 h" y no 2 h. Hay una aclaración de que las cifras son preliminares y las del informe salen del 04.
+- 07: la sección 10 explica qué modelo se guarda y por qué es equivalente al del backtesting.
+- 08: la interpretación y la conclusión se reescribieron.
+
+## Reglas de trabajo
+
+- **Git:** trabajá en una rama nueva `entrega-final`. Hacé los commits con mi usuario (el `git config` actual), chicos y uno por tema, con mensaje descriptivo en español. **No hagas push ni merge a `main` sin preguntarme.** No cambies `user.name` ni `user.email` y no reescribas la historia.
+- **No inventes nada:** ni prompts o respuestas del registro de IA, ni logs del servidor, ni la constancia del tutor, ni métricas, ni quién hizo qué. Si falta algo, dejá un `TODO:` visible.
+- **Antes de borrar o mover archivos que ya están versionados**, mostrame la lista y esperá mi OK.
+- **Seguridad y tamaño:** no subas credenciales, tokens ni archivos de más de 50 MB. Revisá los outputs de los notebooks por si tienen secretos o rutas personales.
+- **Semilla:** fija en 42 en todo lo nuevo.
+- **Textos:** en español, con palabras sencillas.
+- **Comandos:** cada bloque de comandos de terminal que me des empieza con un comentario que diga si requiere "Permisos de Admin" o "Usuario Estándar".
+
+## Fase 0 — Inventario (solo lectura)
+
+1. Listá el repo y `_entrantes/`.
+2. Para cada notebook entrante, indicá qué lee, qué escribe, si depende de `google.colab` y si tiene outputs.
+3. Mostrame una tabla **archivo → acción** (mantener / reemplazar / mover a histórico / agregar / falta) y esperá mi OK.
+
+Incoherencias del repo viejo que ya conozco. Confirmalas y resolvelas:
+- `docs/preprocesamiento.md` describe el pipeline viejo (outliers de validez y contextuales). El criterio final es el top-coding. Movelo a `documentacion/historico/`, con una nota arriba que diga que fue reemplazado y por qué. Escribí `documentacion/preprocesamiento.md` con el criterio final, sacando el contenido de los notebooks 01 y 05.
+- `data/raw/datos_originales_reporte.md` cita scripts que no están en el repo: enlace al repo del PID + `TODO`.
+- `experiments/servidor/20260920_170006/` es la línea base del Entregable 2 (SGD, rezagos 1,2,3,24,48, semilla 2026). Queda como evidencia histórica y se documenta así. No la "actualices".
+
+## Fase 1 — Estructura y notebooks
+
+[árbol de carpetas: README.md, CONTRIBUCIONES.md, registro_uso_IA.md, requirements.txt, .gitignore,
+configs/modelo_final.json, data/raw/ data/processed/ data/README.md, notebooks/01_… a 08_…, src/pm25/,
+models/, app/, tests/ tests/resultados/, experiments/registro_experimentos.md experiments/servidor/,
+results/, scripts/, documentacion/]
+
+1. Copiá los notebooks con sus nombres nuevos y **sin borrar los outputs**. No los vuelvas a ejecutar: el 04 tarda mucho y los outputs son la evidencia.
+2. Los notebooks leen de `raw.githubusercontent.com/.../main/`. Cambialo para que:
+   - en Colab, cloneen el repo en el tag de entrega y lean desde ahí;
+   - en local, usen rutas relativas.
+
+   Las llamadas `from google.colab import files` / `files.download` van dentro de `if IN_COLAB:`. Si editás código de una celda, no toques sus outputs. Hacé un commit aparte que diga que el cambio es solo de rutas.
+3. Copiá a `models/` el joblib y el info, y a `results/` las predicciones y los CSV de sensibilidad.
+
+## Fase 2 — Modelo, artefactos y pipeline de inferencia
+
+1. **`models/metadata.json`:** fecha, commit, versiones (skforecast 0.24.0, scikit-learn 1.6.1, xgboost 3.4.1), semilla y SHA-256 del modelo y de los CSV de entrada. Que incluya y respete el contenido de `modelo_final_info.json`.
+2. **`src/pm25/`:** extraé del notebook 07 (y del módulo del dashboard, si aparece) las funciones de inferencia, sin cambiar la lógica:
+   - validar la entrada;
+   - cargar el modelo y la configuración;
+   - armar la ventana de 168 h y las exógenas de las 24 h siguientes con el mismo preprocesamiento;
+   - pronosticar de t+1 a t+24.
+
+   **Verificá que el joblib cargado dé predicciones idénticas** a `results/predicciones_test_2026.csv` en una muestra de orígenes de cada estación.
+3. **`scripts/verificar_resultados.py`:** carga el modelo guardado (sin reentrenar), vuelve a calcular el MAE y el RMSE de la evaluación final y los compara con los del informe, con tolerancia de 0,01. Valores esperados:
+   - Curva de Maroñas, XGBoost: MAE 6,84, RMSE 13,72, 78.840 casos comunes.
+   - Museo Romántico: MAE 5,66, RMSE 10,49, 74.094 casos.
+   - Líneas base: Lineal + hora 8,29 / 15,77 y 6,56 / 12,25; persistencia 9,31 / 20,34 y 6,35 / 15,98.
+
+   Si algo no coincide, **no ajustes nada**: avisame con el detalle.
+
+## Fase 3 — Prototipo (TRL 5)
+[...]
+## Fase 4 — Pruebas del pipeline de inferencia
+[...]
+## Fase 5 — Documentación
+[...]
+## Fase 6 — Servidor institucional
+[...]
+## Fase 7 — Contribuciones de cada integrante
+[...]
+## Fase 8 — Verificación y cierre
+[...]
+## Reporte final
+[...]
+```
+
+Se resumieron, entre corchetes, el árbol de carpetas de la Fase 1, las fases 3 a 8 y el reporte
+final. El resto es literal. El texto completo está en el archivo original del prompt. TODO: guardar ese archivo en `documentacion/prompts/` si se quiere
+el texto íntegro en el repo.
+
+</details>
+
+<details>
+<summary>Mensaje 2 — respuesta a la tabla de inventario</summary>
+
+```text
+OK a los tres puntos:
+
+1. Sí: mové docs/preprocesamiento.md a documentacion/historico/preprocesamiento_pipeline_anterior.md con la nota arriba, borrá los tres notebooks con nombres viejos (se reemplazan por los nuevos) y eliminá docs/.
+2. Sí, corregí las dos frases: en la conclusión de la sección 8 del 01, "22" pasa a "25", y en el comentario de código del 03, "≤2 h" pasa a "≤3 h". Editá solo el texto, sin ejecutar las celdas y sin tocar los outputs.
+3. Sí, seguí con el resto de la tabla como está. Lo del zip de papers está bien: extraé solo los 8 PDF abiertos con los nombres nuevos.
+
+Sobre la entrada del 17/08 del registro de IA sin "Uso dado": dejala con el TODO, no completes nada.
+```
+
+</details>
+
+**Respuesta (resumen fiel):** la herramienta trabajó en la rama `entrega-final`, con un commit por tema:
+- hizo el inventario y marcó dos frases desactualizadas en los notebooks 01 y 03;
+- copió y renombró los notebooks sin tocar sus outputs, y cambió solo las rutas (Colab/local);
+- agregó el modelo, los resultados (comprimidos), `models/metadata.json` y el pipeline `src/pm25/`, extraído del notebook 07;
+- escribió `scripts/verificar_resultados.py`, 35 pruebas, `requirements.txt`, el registro de experimentos, el job del servidor con sus instrucciones y la documentación;
+- encontró que el modelo, guardado en Linux, no cargaba en Windows. La causa es el formato del estado del generador aleatorio de XGBoost. Propuso adaptarlo en memoria al cargar, sin modificar el archivo;
+- avisó que xgboost 3.4.1 exige Python 3.12 o superior y que en la declaración de IA del informe falta completar la fila de ChatGPT.
+
+**Uso dado:** los archivos generados se incorporaron al repositorio en la rama `entrega-final`, a
+revisar por el equipo antes del merge a `main`.
+
+**Cómo se verificó:**
+- `scripts/verificar_resultados.py` recalcula, con el modelo guardado y sin reentrenar, los 78.840 y 74.094 casos comunes y las 12 métricas del informe (diferencias ≤ 0,005). Las predicciones coinciden con las guardadas (máx. 1,4e-14).
+- `pytest`: 35 de 35 pruebas pasan. También pasan en un entorno limpio instalado desde `requirements.txt`.
+- Se comprobó que los outputs de los notebooks quedaron idénticos después de editar las rutas y que los 8 PDF son copias exactas de los del zip.
+- TODO: revisión humana del equipo de los textos generados (README, instrucciones y documentación).
 
 ---
 
