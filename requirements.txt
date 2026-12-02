@@ -1,0 +1,22 @@
+# Requiere Python 3.12 o superior (xgboost 3.4.1 lo exige).
+# Versiones probadas el 2026-12-02 en Windows 11 (Python 3.13.7) y en Linux/WSL Ubuntu (Python 3.12.3).
+
+# Modelo (las mismas versiones con que se entrenó en el notebook 07)
+skforecast==0.24.0
+scikit-learn==1.6.1
+xgboost==3.4.1
+
+# Datos y cálculo
+numpy==2.5.5
+pandas==2.3.3
+scipy==1.18.1
+joblib==1.6.0
+
+# Notebooks (gráficos)
+matplotlib==3.11.2
+
+# Pruebas
+pytest==9.2.0
+
+# Prototipo (módulo «Pronóstico PM2,5»)
+streamlit==1.68.0
