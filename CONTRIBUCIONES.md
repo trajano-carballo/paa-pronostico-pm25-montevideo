@@ -1,13 +1,9 @@
-# Contribuciones de cada integrante
+# Contribuciones del equipo
 
-Cada integrante completa **su propia fila**, con sus palabras, y la sube con un commit desde su
-propia cuenta de GitHub. Así queda identificable quién hizo qué. Instrucciones:
-[`documentacion/instrucciones_integrantes.md`](documentacion/instrucciones_integrantes.md).
+El proyecto se desarrolló de forma conjunta: las decisiones metodológicas, la revisión de resultados y la preparación de las presentaciones se trabajaron en reuniones del equipo completo y con el tutor. En los momentos de mayor carga se dividieron tareas, y quien avanzaba una parte la explicaba al resto para que todos pudieran entender y defender el trabajo completo.
 
-| Integrante | Usuario de GitHub | Componentes en los que trabajó (notebooks, código, informe, prototipo, servidor…) | Commits o archivos de referencia |
-|---|---|---|---|
-| César Carballo | `trajano-carballo` | TODO: lo completa César | TODO |
-| Gael Paulo | TODO | TODO: lo completa Gael | TODO |
-| Bruno del Valle | TODO | TODO: lo completa Bruno | TODO |
+| Integrante | Trabajo conjunto | Tareas en las que se especializó |
+|---|---|---|
+| César Carballo | Decisiones metodológicas, revisión de resultados y presentaciones | Desarrollo y cierre de los notebooks 01 a 08, explicación de cada etapa al resto del equipo y organización del repositorio |
 
-Tutor: Pablo Cuña.
+(Las filas de Gael y Bruno las agregan ellos desde su cuenta.)

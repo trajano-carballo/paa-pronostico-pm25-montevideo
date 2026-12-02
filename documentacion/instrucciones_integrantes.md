@@ -88,8 +88,9 @@ git pull
 
 Abrí los archivos con cualquier editor (Bloc de notas, VS Code…).
 
-1. **`CONTRIBUCIONES.md`:** completá **tu fila** (usuario de GitHub, en qué trabajaste y archivos
-   o commits de referencia), con tus palabras. No toques las filas de los demás.
+1. **`CONTRIBUCIONES.md`:** agregá **tu fila** debajo de la de César, con las mismas columnas
+   (*Integrante*, *Trabajo conjunto* y *Tareas en las que se especializó*) y con tus palabras.
+   No toques las filas de los demás.
 2. **`registro_uso_IA.md`:** solo si usaste IA (ChatGPT, Gemini u otra). Agregá **tus**
    entradas en la sección *Registro de usos*, una por cada uso relevante, con este formato:
 
