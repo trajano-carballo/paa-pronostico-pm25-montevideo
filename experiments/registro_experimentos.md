@@ -17,7 +17,10 @@ se exige la ventana de 168 h completa: 25.563 casos comunes de 30.006.
 
 | # | Fecha | Notebook / script | Configuración | Datos | Métrica | Resultado | Decisión |
 |---|---|---|---|---|---|---|---|
-| E0 | 2026-09-20 | Servidor UTEC, Slurm job 122, run `20260920_170006` ([detalle](servidor/20260920_170006/)) | SGD, rezagos 1, 2, 3, 24 y 48; semilla **2026** | Curva de Maroñas (temporal) y Museo Romántico (espacial), 2026 | MAE / RMSE | Temporal: SGD 9,387 / 16,28 vs. persistencia 9,307 / 19,986 (n = 83.124). Espacial: SGD 7,596 / 12,233 vs. persistencia 6,208 / 15,373 (n = 81.372). | Línea base del Entregable 2. **Histórico:** no es el modelo final y usa otra semilla y otros criterios. |
+| S1 | 2026-07-20 | Servidor UTEC, job 15 (`submit_gpu train_keras_test.py`), run `20260720_114210` ([detalle](servidor/20260720_114210/)) | Red densa Keras, 3 épocas, datos aleatorios | — | loss / MAE | TensorFlow 2.15.0 con GPU NVIDIA L4: loss 0,0907, MAE 0,2541 | Prueba de entorno del Entregable 1. No es un experimento del modelo. |
+| S2 | 2026-09-20 | Servidor UTEC, job 121 (`submit_cpu train_modelo_base_pm25.py`) ([detalle](servidor/20260920_165101_job121_sin_resultados/)) | Ídem E0 | — | — | Terminó en 1 s sin ejecutar el entrenamiento ni generar resultados; el log no muestra la causa | Se relanzó (job 122). |
+| E0 | 2026-09-20 | Servidor UTEC, job 122 (`submit_cpu train_modelo_base_pm25.py`), run `20260920_170006` ([detalle](servidor/20260920_170006/)) | SGD, rezagos 1, 2, 3, 24 y 48; semilla **2026** | Curva de Maroñas (temporal) y Museo Romántico (espacial), 2026 | MAE / RMSE | Temporal: SGD 9,387 / 16,28 vs. persistencia 9,307 / 19,986 (n = 83.124). Espacial: SGD 7,596 / 12,233 vs. persistencia 6,208 / 15,373 (n = 81.372). | Línea base del Entregable 2. **Histórico:** no es el modelo final y usa otra semilla y otros criterios. |
+| S3 | 2026-09-20 | Servidor UTEC, job 134, run `20260920_210605` ([detalle](servidor/20260920_210605/)) | Repetición exacta de E0 | Ídem E0 | MAE / RMSE | Resultados idénticos a E0 (los cuatro CSV son iguales byte a byte) | E0 es reproducible en el servidor. |
 | E1 | 2026-10-20 | `03_modelos_base` | Persistencia estacional; lineal recursivo y directo, rezagos 1, 2, 3, 24 y 48 | Desarrollo, 27.216 casos comunes | MAE / RMSE | Persistencia 11,25 / 25,70; lineal recursivo 10,19 / 19,92; lineal directo 10,51 / 20,27 | Cifras preliminares: el informe usa las del 04 (casos con ventana de 168 h). |
 | E2 | 2026-10-20 | `04_seleccion_univariante` §5 | Líneas base con la máscara de 168 h | Desarrollo, 25.563 casos | MAE / RMSE | Persistencia 11,02 / 25,18; lineal recursivo 9,96 / 19,55; lineal directo 10,30 / 19,88 | Referencia para el resto del 04. |
 | E3 | 2026-10-20 | `04_seleccion_univariante` §6 | 7 conjuntos de rezagos × {lineal, RF, XGB} (hiperparámetros por defecto), recursiva | Desarrollo | RMSE (MAE) | Mejor lineal: 1–24, 48 y 168 → 9,37 / 19,15. RF: 1–3, 24 y 48 → 10,82 / 21,20. XGB: 1–24 y 48 → 10,49 / 21,02 | Rezagos 1–24, 48 y 168 para el lineal; RF y XGB, provisorios. |
@@ -33,5 +36,20 @@ se exige la ventana de 168 h completa: 25.563 casos comunes de 30.006.
 | E13 | 2026-12-02 | `07_evaluacion_final` | Configuración congelada; entrenamiento con todo 2024–2025; sin reentrenar | Curva de Maroñas ene–may 2026 (temporal), 78.840 casos | MAE / RMSE | **XGB 6,84 / 13,72**; lineal + hora 8,29 / 15,77; persistencia 9,31 / 20,34 | Resultado final (validación temporal). |
 | E14 | 2026-12-02 | `07_evaluacion_final` | Ídem, mismo modelo | Museo Romántico ene–may 2026 (espacial), 74.094 casos | MAE / RMSE | **XGB 5,66 / 10,49**; lineal + hora 6,56 / 12,25; persistencia 6,35 / 15,98 | Resultado final (validación espacial). |
 | E15 | 2026-12-02 | `08_prueba_sensibilidad` | Misma configuración, serie **sin** top-coding (valores crudos) | Las dos estaciones, 2026 | MAE / RMSE | XGB crudo: Curva 6,91 / 13,91; Museo 5,73 / 10,55 (vs. 6,84 / 13,72 y 5,66 / 10,49 con top-coding). Cambian 11 horas de la serie. | Prueba de robustez: las conclusiones no dependen del top-coding. No cambia el modelo final. |
-| E16 | 2026-12-02 | `scripts/verificar_resultados.py` (local) | Modelo guardado `models/modelo_final.joblib`, sin reentrenar | Las dos estaciones, 2026 | MAE / RMSE | Reproduce E13 y E14 dentro de ±0,01, con los mismos casos comunes. Predicciones idénticas a las guardadas (máx. 1,4e-14). | El artefacto guardado es el de la evaluación final. |
-| E17 | TODO | `scripts/servidor/verificacion_final.sbatch` (servidor UTEC) | Ídem E16 + `pytest` | Ídem | Ídem | TODO: completar con `experiments/servidor/<fecha_hora>/` | Evidencia del servidor para la entrega final. |
+| E16 | 2026-12-02 | `scripts/verificar_resultados.py` (local) | Modelo guardado `models/modelo_final.joblib` (en ese momento, el reentrenado en Colab el 2026-12-02, SHA-256 `f3bdd443…`), sin reentrenar | Las dos estaciones, 2026 | MAE / RMSE | Reproduce E13 y E14 dentro de ±0,01, con los mismos casos comunes. Predicciones idénticas a las guardadas (máx. 1,4e-14). | El artefacto guardado es el de la evaluación final. |
+| E16b | 2026-12-02 | `scripts/verificar_resultados.py --modelo` (local) | Modelo del prototipo desplegado (servidor, 23/10/2026, SHA-256 `9ed0fed7…`), sin reentrenar; también con xgboost-cpu 3.2.0 | Las dos estaciones, 2026 | MAE / RMSE | Idéntico a E16: mismos casos comunes y métricas, predicciones iguales a las guardadas (máx. 1,4e-14) | Ese modelo pasa a `models/`: es el que usa el prototipo desplegado. |
+| E17 | TODO | `scripts/servidor/verificacion_final_pm25.py` (servidor UTEC, `submit_cpu`, xgboost-cpu 3.2.0) | Ídem E16 + `pytest` | Ídem | Ídem | TODO: completar con `experiments/servidor/<fecha_hora>/` | Evidencia del servidor para la entrega final. |
+
+## Jobs del servidor de UTEC
+
+Resumen de las filas S1, S2, E0, S3 y E17. El detalle está en [`servidor/README.md`](servidor/README.md).
+Responsable: grp01 (César Carballo lanzó los jobs). Todos corrieron en la imagen
+`tensorflow_ngc_24.04_tf2_py3_mlcv.sif`.
+
+| Job | Fecha | Tarea | Script | Recursos (pedidos / duración) | Resultado |
+|---|---|---|---|---|---|
+| 15 | 2026-07-20 | Prueba de entorno con GPU (E1) | `train_keras_test.py` | `gpu`, 1 GPU L4, 4 CPU, 12 GB / 12 s | OK |
+| 121 | 2026-09-20 | Línea base SGD (E2), primer intento | `train_modelo_base_pm25.py` | `cpu`, 4 CPU, 12 GB / 1 s | Sin resultados |
+| 122 | 2026-09-20 | Línea base SGD (E2) | `train_modelo_base_pm25.py` | `cpu`, 4 CPU, 12 GB / 22 s | OK (E0) |
+| 134 | 2026-09-20 | Repetición del 122 | `train_modelo_base_pm25.py` | `cpu`, 4 CPU, 12 GB / 8 s | OK, idéntico al 122 |
+| TODO | TODO | Verificación final (entrega final) | `verificacion_final_pm25.py` | `cpu`, 4 CPU, 12 GB / TODO | TODO |
