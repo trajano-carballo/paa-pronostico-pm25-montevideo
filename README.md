@@ -28,18 +28,19 @@ La configuración congelada está en [`configs/modelo_final.json`](configs/model
 
 ### Origen en el Proyecto de Ingeniería de Datos (PID)
 
-Este proyecto parte del PID del mismo equipo. Este repo se puede usar solo: trae los datos ya
-exportados y no necesita el warehouse ni el código del PID.
+Este proyecto parte del PID del mismo equipo. Repo del PID:
+<https://git.utec.edu.uy/santiago.paulo/proyecto-bdd.git>. Este repo se puede usar solo: trae los
+datos ya exportados y no necesita el warehouse ni el código del PID.
 
 | Componente | Viene de | En este repo |
 |---|---|---|
-| Warehouse, ETL de PM2.5 y METAR, export de datos crudos | PID | Solo los CSV exportados (`data/raw/`) y su reporte. Los scripts quedaron en el PID (TODO: enlace al repo del PID). |
-| Dashboard base (Streamlit) alojado en el servidor de UTEC | PID | No. El dashboard sigue en el PID. |
+| Warehouse, ETL de PM2.5 y METAR, export de datos crudos | PID | Los CSV exportados (`data/raw/`), su reporte y una copia de `etl/download.py` en [`scripts/pid/`](scripts/pid/README.md). El export del warehouse (`exportar_datos_originales.py`) no está en el servidor (TODO). |
+| Dashboard base (Streamlit) alojado en el servidor de UTEC, con PostgreSQL y MongoDB | PID | No. El dashboard sigue en el PID. Solo se describe cómo integra el módulo de pronóstico. |
 | Preprocesamiento para el modelo (top-coding, horas válidas, interpolación) | **Nuevo en el PAA** | `notebooks/01`, `notebooks/05`, `data/processed/` |
 | Selección de modelos, evaluación final y prueba de sensibilidad | **Nuevo en el PAA** | `notebooks/03` a `notebooks/08` |
 | Modelo final entrenado y metadatos | **Nuevo en el PAA** | `models/` |
 | Pipeline de inferencia | **Nuevo en el PAA** | `src/pm25/` |
-| Módulo «Pronóstico PM2,5» (se integró al dashboard del PID) | **Nuevo en el PAA** | `app/` (TODO: código del módulo) |
+| Módulo «Pronóstico PM2,5»: se integró al dashboard del PID el 23-24/10/2026 sin commit en ese repo | **Nuevo en el PAA** | `app/` es su versión versionada; corre sola con `streamlit run app/app.py` |
 
 ## Estructura
 
@@ -54,10 +55,10 @@ data/processed/           series horarias preprocesadas (salida de los notebooks
 notebooks/                01 a 08, con sus outputs (evidencia de cada resultado)
 src/pm25/                 pipeline de inferencia: validar, armar la entrada y pronosticar
 models/                   modelo entrenado (.joblib), su ficha y metadata.json (versiones y SHA-256)
-app/                      prototipo: módulo «Pronóstico PM2,5» (TODO)
+app/                      prototipo: módulo «Pronóstico PM2,5» (copia del desplegado en el servidor)
 tests/                    pruebas del pipeline; tests/resultados/ guarda las ejecuciones
 results/                  predicciones de 2026 y tablas de la prueba de sensibilidad
-scripts/                  verificar_resultados.py, generar_metadata.py y job del servidor
+scripts/                  verificar_resultados.py, generar_metadata.py, job del servidor y scripts del PID
 experiments/              registro de experimentos y evidencias del servidor de UTEC
 documentacion/            informe, preprocesamiento, trabajos relacionados, instrucciones, histórico
 ```
@@ -75,6 +76,14 @@ documentacion/            informe, preprocesamiento, trabajos relacionados, inst
 
 Requiere **Python 3.12 o superior**, porque xgboost 3.4.1 lo exige. Probado con Python 3.13.7 en
 Windows 11.
+
+| Dónde | xgboost | scikit-learn | skforecast |
+|---|---|---|---|
+| Local (`requirements.txt`, las versiones del entrenamiento) | 3.4.1 | 1.6.1 | 0.24.0 |
+| Servidor de UTEC (dashboard y job de verificación, Python 3.10) | xgboost-cpu 3.2.0 | 1.6.1 | 0.24.0 |
+
+Con xgboost 3.2.0 el código solo avisa que la versión difiere. Se verificó que las predicciones
+son idénticas con las dos versiones (`tests/resultados/README.md`).
 
 ```powershell
 # Usuario Estándar (PowerShell, Windows)
@@ -101,7 +110,8 @@ python3 -m venv .venv
 .venv\Scripts\python scripts\verificar_resultados.py
 ```
 
-Carga `models/modelo_final.joblib`, vuelve a pronosticar todo el período de prueba (unos 5 min)
+Carga `models/modelo_final.joblib` (el que usa el prototipo desplegado, entrenado el 2026-10-23 en
+Colab con el notebook 07), vuelve a pronosticar todo el período de prueba (unos 5 min)
 y compara con el informe. Salida obtenida el 2026-12-02 (Windows 11, local):
 
 ```text
@@ -141,7 +151,11 @@ recalcula desde la serie.
 .venv\Scripts\python -m pytest -v
 ```
 
-Son 35 pruebas y tardan menos de 30 s. Qué verifica cada una y las ejecuciones guardadas:
+Son 49 pruebas y tardan menos de 30 s:
+- las **12 originales** del módulo desplegado (`tests/test_prototipo.py`), que son las que cita el informe;
+- **37 agregadas** en la entrega final para `src/pm25/`.
+
+Qué verifica cada una y las ejecuciones guardadas:
 [`tests/resultados/README.md`](tests/resultados/README.md).
 
 ### Pronóstico desde Python (sin reentrenar)
@@ -160,7 +174,9 @@ print(pronosticar("Museo Romántico", "2026-03-10 08:00", rec))   # 24 filas: h,
 .venv\Scripts\streamlit run app/app.py
 ```
 
-TODO: el código del módulo todavía no está en el repo (ver [`app/README.md`](app/README.md)).
+Abre el módulo «Pronóstico PM2,5» en <http://localhost:8501>, sin PostgreSQL ni MongoDB y sin
+reentrenar. Es la versión versionada del módulo desplegado en el dashboard del servidor de UTEC
+(ver [`app/README.md`](app/README.md)).
 
 ### Notebooks (en orden)
 

@@ -1,52 +1,68 @@
 # Prototipo: módulo «Pronóstico PM2,5»
 
-> **TODO:** falta el código del módulo. Hoy vive dentro del dashboard del Proyecto de Ingeniería
-> de Datos (PID). César lo está separando del resto del dashboard y llega en una segunda tanda,
-> junto con sus 12 pruebas. **No se escribe de cero.** Cuando llegue:
-> 1. se copia a esta carpeta como `app/app.py` (más los archivos que necesite);
-> 2. se adapta para que use `src/pm25/` y `models/`, sin reentrenar y sin depender del warehouse del PID;
-> 3. sus 12 pruebas se suman a `tests/`, sin repetir casos;
-> 4. se comprueba que levanta en local y que responde con una fecha de cada estación.
+Es el módulo que corre en el servidor de UTEC dentro del dashboard del Proyecto de Ingeniería de
+Datos (PID). Se desplegó el 23 y 24/10/2026 **sin commit** en el repo del PID; **esta carpeta es su
+versión versionada**. Detalle y evidencias:
+[`experiments/servidor/README.md`](../experiments/servidor/README.md#prototipo-desplegado-en-el-servidor).
+
+## Cómo correrlo (sin reentrenar)
+
+```powershell
+# Usuario Estándar (PowerShell, desde la raíz del repo, con el entorno instalado)
+.venv\Scripts\streamlit run app/app.py
+```
+
+Se abre en <http://localhost:8501>. Elegís estación, fecha y hora (enero a mayo de 2026) y
+muestra el pronóstico de las 24 horas siguientes junto con lo medido. No necesita PostgreSQL ni
+MongoDB: lee `models/`, `configs/` y `data/processed/` del repo.
+
+## Archivos
+
+| Archivo | Origen | Cambios respecto del servidor |
+|---|---|---|
+| `pronostico/inferencia.py` | Servidor UTEC, `/app/proyecto-bdd/pronostico/` (24/10/2026) | Solo dos adaptaciones: (1) `RAIZ` apunta a la raíz de este repo, en vez de `pronostico/artefactos/` (así no se duplican el modelo ni los datos); (2) si el modelo no carga en Windows, usa la compatibilidad de `src/pm25` (el modelo se guardó en Linux). La lógica no cambió. |
+| `pronostico/vista.py` | Ídem | Ninguno |
+| `pronostico/__init__.py` | Ídem | Ninguno |
+| `app.py` | Nuevo | Arranque mínimo: configura la página y llama a `mostrar_pronostico()`. En el servidor, eso lo hace `dashboard/app.py` del PID. |
+
+Las 12 pruebas originales del módulo están en [`tests/test_prototipo.py`](../tests/test_prototipo.py).
 
 ## Qué hace (informe, sección 4.2)
 
-La persona usuaria elige una estación, una fecha y una hora entre enero y mayo de 2026. El módulo:
-- carga el modelo final ya entrenado, sin volver a entrenarlo, y las series preprocesadas;
+- carga el modelo final ya entrenado (`models/modelo_final.joblib`, el mismo archivo que usa el servidor), sin volver a entrenarlo;
 - toma las 168 horas de PM2.5 anteriores y la meteorología de las 24 horas siguientes, y pronostica de t+1 a t+24;
-- muestra el pronóstico junto con lo medido y compara el promedio de 24 h con el objetivo de
-  25 µg/m³ del Decreto 135/021 (tolerancia de 38 µg/m³), con la guía de la OMS (15 µg/m³) como referencia;
+- muestra el pronóstico junto con lo medido y ubica el promedio de 24 h respecto del objetivo de
+  25 µg/m³ del Decreto 135/021 (tolerancia 38 µg/m³), con la guía de la OMS (15 µg/m³) como referencia;
 - explica en lenguaje no técnico la normativa, qué tan confiable es el pronóstico y sus límites.
 
 Solo ofrece momentos con la ventana y la meteorología completas: 3.289 en Curva de Maroñas y
 3.111 en Museo Romántico.
 
-## Lo que ya está listo para el módulo
+## Verificación (2026-12-02, local)
 
-El pipeline `src/pm25/` ya resuelve la parte de inferencia:
+- 12 de 12 pruebas originales pasan, con xgboost 3.4.1 y con xgboost-cpu 3.2.0.
+- Con `streamlit.testing` (AppTest), el módulo responde sin errores con una fecha de cada estación:
+  - Curva de Maroñas, 10/03/2026 08:00: promedio pronosticado 10,0 µg/m³ y medido 12,5 µg/m³;
+  - Museo Romántico, 02/04/2026 08:00: promedio pronosticado 17,4 µg/m³ y medido 10,2 µg/m³.
+- `streamlit run app/app.py` levanta y responde (health `ok`).
+- Da los mismos orígenes y las mismas predicciones que `src/pm25/`.
 
-```python
-import sys; sys.path.insert(0, "src")
-from pm25 import Recursos, origenes_disponibles, pronosticar, EntradaInvalida
+**Aviso conocido:** Streamlit 1.68 avisa que `use_container_width` (usado en `vista.py`) está
+deprecado. Funciona igual. No se cambió `vista.py`, para que siga siendo la copia de lo desplegado.
 
-rec = Recursos.cargar()                                  # configuración + modelo + series (una vez)
-fechas = origenes_disponibles("Museo Romántico", rec)    # momentos que se pueden elegir
-tabla = pronosticar("Museo Romántico", fechas[0], rec)   # 24 filas: h, pm25_pronostico, pm25_real
-```
+## Versiones
 
-En Streamlit, `Recursos.cargar()` va dentro de una función con `@st.cache_resource`, para cargar
-el modelo una sola vez. Si la entrada no sirve, `pronosticar` lanza `EntradaInvalida` con un
-mensaje claro para mostrar en pantalla.
+| Dónde | xgboost | scikit-learn | skforecast |
+|---|---|---|---|
+| Servidor de UTEC (dashboard) | xgboost-cpu 3.2.0 | 1.6.1 | 0.24.0 |
+| Local / `requirements.txt` (las del entrenamiento) | 3.4.1 | 1.6.1 | 0.24.0 |
 
-## Cómo se va a correr (cuando esté el código)
-
-```powershell
-# Usuario Estándar (PowerShell, desde la raíz del repo, con el entorno activado)
-streamlit run app/app.py
-```
+`inferencia.py` exige scikit-learn y skforecast exactos; con xgboost solo avisa si la versión
+difiere. Con las dos versiones de xgboost, las predicciones son idénticas.
 
 ## Qué viene del PID y qué es nuevo del PAA
 
 | Componente | Origen |
 |---|---|
-| Dashboard base (Streamlit), warehouse y ETL de PM2.5 y meteorología | PID (TODO: enlace al repo del PID) |
+| Dashboard base (Streamlit), warehouse y ETL de PM2.5 y meteorología | PID: <https://git.utec.edu.uy/santiago.paulo/proyecto-bdd.git> |
 | Módulo «Pronóstico PM2,5», modelo final, pipeline de inferencia (`src/pm25/`) y pruebas | Nuevo en el PAA |
