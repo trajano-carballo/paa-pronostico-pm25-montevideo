@@ -1,0 +1,25 @@
+run_id=20261202_181202
+tarea=verificacion final: pytest + scripts/verificar_resultados.py (modelo guardado, sin reentrenar)
+usuario=
+grupo=grp01
+nodo=lidia
+slurm_job_id=142
+slurm_job_name=grp01_cpu_verificacion_final_pm25
+cpus=4
+inicio=2026-12-02 18:12:02 -0300
+fin=2026-12-02 18:14:06 -0300
+python=3.10.12
+sklearn_skforecast_xgboost_pandas_numpy=1.6.1 0.24.0 3.2.0 2.3.3 2.2.6
+repo=https://github.com/trajano-carballo/paa-pronostico-pm25-montevideo
+ref=main
+commit=014d3cd0688dd2106870b085b73d5481318b5c5b
+configuracion=configs/modelo_final.json sha256=0d84e40422561b3ee183aaccdb778b4c5b72b0c9ecd202bb3d0c610c6d947cc0
+modelo=models/modelo_final.joblib sha256=9ed0fed7bc94b945ac50545a20bbfde43700c2f456f9255cfcd3d1e2e8592bb5
+semilla=42
+output_dir=/outputs/runs/20261202_181202
+pytest_exit=0
+pytest_resumen========================= 49 passed, 5 warnings in 2.84s ========================
+pytest_originales_prototipo=12 de 12 pasan (tests/test_prototipo.py)
+verificacion_exit=0
+verificacion_resumen=RESULTADO: TODO COINCIDE
+resultado=OK

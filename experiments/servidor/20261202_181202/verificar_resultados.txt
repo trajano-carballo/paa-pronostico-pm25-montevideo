@@ -1,0 +1,66 @@
+
+== Curva de Maroñas ==  orígenes: 3289  (33.5 s)
+Casos comunes: 78840 (esperado 78840) OK
+                 modelo métrica  calculado  informe  diferencia resultado
+    XGB + meteo (final)     MAE     6.8438     6.84      0.0038        OK
+    XGB + meteo (final)    RMSE    13.7217    13.72      0.0017        OK
+          Lineal + hora     MAE     8.2887     8.29     -0.0013        OK
+          Lineal + hora    RMSE    15.7686    15.77     -0.0014        OK
+Persistencia estacional     MAE     9.3125     9.31      0.0025        OK
+Persistencia estacional    RMSE    20.3420    20.34      0.0020        OK
+Predicciones XGBoost vs. results/: máx. |dif| = 1.42e-14; mismos casos comunes: True -> OK
+
+== Museo Romántico ==  orígenes: 3111  (30.7 s)
+Casos comunes: 74094 (esperado 74094) OK
+                 modelo métrica  calculado  informe  diferencia resultado
+    XGB + meteo (final)     MAE     5.6603     5.66      0.0003        OK
+    XGB + meteo (final)    RMSE    10.4925    10.49      0.0025        OK
+          Lineal + hora     MAE     6.5583     6.56     -0.0017        OK
+          Lineal + hora    RMSE    12.2532    12.25      0.0032        OK
+Persistencia estacional     MAE     6.3546     6.35      0.0046        OK
+Persistencia estacional    RMSE    15.9829    15.98      0.0029        OK
+Predicciones XGBoost vs. results/: máx. |dif| = 1.42e-14; mismos casos comunes: True -> OK
+
+RESULTADO: TODO COINCIDE
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "/work/train/.repo_pm25/014d3cd0688dd2106870b085b73d5481318b5c5b/scripts/verificar_resultados.py", line 28, in <module>
+    import pandas as pd
+  File "/work/train/.libs_pm25/pandas/__init__.py", line 26, in <module>
+    from pandas.compat import (
+  File "/work/train/.libs_pm25/pandas/compat/__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "/work/train/.libs_pm25/pandas/compat/pyarrow.py", line 8, in <module>
+    import pyarrow as pa
+  File "/usr/local/lib/python3.10/dist-packages/pyarrow/__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "/work/train/.repo_pm25/014d3cd0688dd2106870b085b73d5481318b5c5b/scripts/verificar_resultados.py", line 28, in <module>
+    import pandas as pd
+  File "/work/train/.libs_pm25/pandas/__init__.py", line 49, in <module>
+    from pandas.core.api import (
+  File "/work/train/.libs_pm25/pandas/core/api.py", line 9, in <module>
+    from pandas.core.dtypes.dtypes import (
+  File "/work/train/.libs_pm25/pandas/core/dtypes/dtypes.py", line 24, in <module>
+    from pandas._libs import (
+  File "/usr/local/lib/python3.10/dist-packages/pyarrow/__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
