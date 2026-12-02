@@ -341,4 +341,4 @@ período. Fijar el dataset en el repositorio elimina esa variabilidad como fuent
 de discrepancias entre resultados.
 
 El detalle de columnas, unidades y criterios de calidad de cada archivo está en
-[`data/raw/datos_originales_reporte.md`](../data/raw/datos_originales_reporte.md).
+[`data/raw/datos_originales_reporte.md`](../../data/raw/datos_originales_reporte.md).
