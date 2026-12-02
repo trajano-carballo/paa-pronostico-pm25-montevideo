@@ -12,7 +12,9 @@ Pasos:
 2. Si faltan, instala xgboost-cpu 3.2.0 (la del dashboard del servidor; xgboost 3.4.1 exige
    Python 3.12), scikit-learn 1.6.1, skforecast 0.24.0 y pytest en una carpeta propia del
    workspace, sin tocar los paquetes de la imagen.
-3. Corre pytest y scripts/verificar_resultados.py con el modelo guardado (no reentrena).
+3. Corre pytest con toda la suite (las 12 pruebas originales del prototipo + las agregadas en la
+   entrega final) y scripts/verificar_resultados.py con el modelo guardado (no reentrena).
+   Guarda las dos salidas en la carpeta del run.
 4. Escribe run_info.txt con fecha, usuario, job, commit, configuración y resultado.
 """
 import hashlib
@@ -60,7 +62,12 @@ def http(url, accept=None):
 # --- 1. Código del repo en un commit fijo ---
 print('Buscando el commit a verificar...', flush=True)
 ref, commit = None, None
-for r in REFS:
+REPO_LOCAL = os.environ.get('PM25_REPO_LOCAL')   # solo para probar el script fuera del servidor
+if REPO_LOCAL:
+    ref = 'local:' + subprocess.run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], cwd=REPO_LOCAL,
+                                    capture_output=True, text=True).stdout.strip()
+    commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=REPO_LOCAL, capture_output=True, text=True).stdout.strip()
+for r in ([] if commit else REFS):
     try:
         commit = http(f'https://api.github.com/repos/{REPO}/commits/{r}',
                       accept='application/vnd.github.sha').decode().strip()
@@ -72,7 +79,7 @@ if not commit:
     sys.exit('No se pudo obtener el commit del repo desde GitHub')
 print(f'Ref: {ref} | commit: {commit}', flush=True)
 
-DIR_REPO = CODIGO / commit
+DIR_REPO = Path(REPO_LOCAL) if REPO_LOCAL else CODIGO / commit
 if not (DIR_REPO / 'models' / 'modelo_final.joblib').exists():
     print('Descargando el repo...', flush=True)
     CODIGO.mkdir(parents=True, exist_ok=True)
@@ -134,6 +141,10 @@ rc_tests, l_tests = correr(['-m', 'pytest', '-v', '-p', 'no:cacheprovider',
                             '--junitxml', str(OUTPUT_DIR / 'junit.xml')], 'pytest.txt')
 rc_verif, l_verif = correr(['scripts/verificar_resultados.py', '--salida', str(OUTPUT_DIR)],
                            'verificar_resultados.txt')
+# Las 12 pruebas originales del prototipo (las que cita el informe) van dentro de la suite completa.
+originales = [l for l in l_tests if 'tests/test_prototipo.py::' in l]
+originales_ok = sum(1 for l in originales if ' PASSED' in l)
+print(f'Pruebas originales del prototipo: {originales_ok} de {len(originales)} pasan', flush=True)
 
 # --- 4. Guardado de metadatos de la corrida ---
 freeze = subprocess.run([sys.executable, '-m', 'pip', 'list', '--format=freeze', '--path', str(LIBS)],
@@ -141,7 +152,7 @@ freeze = subprocess.run([sys.executable, '-m', 'pip', 'list', '--format=freeze',
 (OUTPUT_DIR / 'pip_freeze.txt').write_text(freeze, encoding='utf-8')
 (OUTPUT_DIR / 'modelo_final.json').write_bytes((DIR_REPO / 'configs' / 'modelo_final.json').read_bytes())
 
-resultado = 'OK' if rc_tests == 0 and rc_verif == 0 else 'FALLA'
+resultado = 'OK' if rc_tests == 0 and rc_verif == 0 and originales_ok == len(originales) == 12 else 'FALLA'
 FIN = datetime.now().astimezone()
 SLURM_JOB_ID = os.environ.get('SLURM_JOB_ID', 'no_slurm')
 SLURM_JOB_NAME = os.environ.get('SLURM_JOB_NAME', 'no_slurm')
@@ -167,6 +178,7 @@ with open(OUTPUT_DIR / 'run_info.txt', 'w', encoding='utf-8') as f:
     f.write(f'output_dir={OUTPUT_DIR}\n')
     f.write(f'pytest_exit={rc_tests}\n')
     f.write(f'pytest_resumen={l_tests[-1] if l_tests else ""}\n')
+    f.write(f'pytest_originales_prototipo={originales_ok} de {len(originales)} pasan (tests/test_prototipo.py)\n')
     f.write(f'verificacion_exit={rc_verif}\n')
     f.write(f'verificacion_resumen={next((l for l in l_verif if l.startswith("RESULTADO")), "")}\n')
     f.write(f'resultado={resultado}\n')
