@@ -20,11 +20,14 @@ def sha256(ruta: Path) -> str:
     return h.hexdigest()
 
 
-def cargar_modelo(ruta: Path = RUTA_MODELO, ruta_metadata: Path | None = RUTA_METADATA):
+def cargar_modelo(ruta: Path = RUTA_MODELO, ruta_metadata: Path | None = RUTA_METADATA,
+                  cfg: dict | None = None, n_jobs: int | None = None):
     """Carga el forecaster guardado por el notebook 07.
 
     Si existe models/metadata.json, primero comprueba que el SHA-256 del archivo coincida
     con el registrado, para no usar por error un modelo distinto al de la evaluación final.
+    Después comprueba las versiones y que el modelo coincida con la configuración congelada.
+    Con `n_jobs` se fija la cantidad de hilos para predecir (el dashboard usa 1: servidor compartido).
     """
     ruta = Path(ruta)
     if not ruta.exists():
@@ -36,8 +39,22 @@ def cargar_modelo(ruta: Path = RUTA_MODELO, ruta_metadata: Path | None = RUTA_ME
             raise ValueError(f"El SHA-256 del modelo no coincide con metadata.json: {obtenido} != {esperado}")
 
     from .config import cargar_config
-    verificar_versiones(cargar_config())
-    return cargar_joblib(ruta)
+    cfg = cfg or cargar_config()
+    verificar_versiones(cfg)
+    f = cargar_joblib(ruta)
+    validar_modelo(f, cfg)
+    if n_jobs is not None:
+        f.estimator.set_params(n_jobs=n_jobs)
+    return f
+
+
+def validar_modelo(f, cfg: dict) -> None:
+    """El archivo tiene que ser un forecaster ajustado con la ventana y las exógenas de la configuración."""
+    if not hasattr(f, "predict") or not getattr(f, "is_fitted", False):
+        raise ValueError("El archivo no contiene un modelo entrenado")
+    esperadas = list(cfg["exog_calendario"]) + list(cfg["exog_meteo"])
+    if list(f.exog_names_in_) != esperadas or f.window_size != max(cfg["lags"]):
+        raise ValueError("El modelo no coincide con la configuración congelada")
 
 
 def verificar_versiones(cfg: dict) -> None:
