@@ -266,24 +266,50 @@ revisar por el equipo antes del merge a `main`.
 Sacá de CONTRIBUCIONES.md la línea "(Las filas de Gael y Bruno las agregan ellos desde su cuenta.)" para que el archivo termine en la fila de César con un salto de línea. Commit y push directo a main ahora, antes de que Gael y Bruno hagan su commit.
 ```
 
-TODO: el mensaje anterior, que aprobó el merge y pidió el texto de `CONTRIBUCIONES.md` y la fecha
-de entrenamiento, está en el historial de la sesión. Copiarlo acá si se quiere el texto íntegro.
+Mensaje anterior (aprobación del merge):
+
+```text
+OK al merge y al push. Antes del merge, en entrega-final:
+
+1. Reemplazá CONTRIBUCIONES.md por exactamente esto (con salto de línea al final del archivo):
+[texto de CONTRIBUCIONES.md, tal como quedó en el repo]
+
+2. Fecha de entrenamiento del modelo: 2026-12-02, en Google Colab (notebook 07). Agregala en models/metadata.json.
+3. La prueba en Linux con WSL dejala; la cubre el job del servidor.
+
+Después hacé el merge y el push. Cualquier cambio posterior, en una rama nueva creada desde main actualizado (git pull primero).
+```
 
 </details>
 
 <details>
-<summary>prompt_segunda_tanda.md (resumen de su contenido)</summary>
+<summary>prompt_segunda_tanda.md</summary>
 
-Pide trabajar en una rama nueva desde `main` actualizado, y siete tareas:
-1. verificar el modelo del servidor y, si coincide, reemplazar el de `models/`;
-2. copiar el módulo del prototipo a `app/`, adaptando solo las rutas, y crear un `app/app.py` mínimo;
-3. agregar las 12 pruebas originales y registrar el error de `test_versiones_distintas_fallan`;
-4. hacer que funcione con xgboost-cpu 3.2.0;
-5. copiar las evidencias del servidor y escribir el job nuevo con `submit_cpu`;
-6. documentar el prototipo desplegado;
-7. agregar el enlace al PID y `download.py`.
+```text
+Segunda tanda. Descomprimí `segunda_tanda.zip` en `_entrantes/segunda_tanda/`. Viene del servidor de UTEC (JupyterLab en `/app`): ahí corre el dashboard del PID con el prototipo integrado. Trabajá en una rama nueva creada desde `main` actualizado (`git pull` primero), porque Gael y Bruno están commiteando en `main`.
 
-TODO: pegar el texto literal de `prompt_segunda_tanda.md`. Acá queda resumido para no alargar el registro.
+## Qué hay en `_entrantes/segunda_tanda/`
+
+- **`prototipo_servidor/pronostico/`**: el módulo «Pronóstico PM2,5» tal como corre en el servidor (`inferencia.py`, `vista.py`, `__init__.py`) y sus pruebas (`tests/test_inferencia.py`: 11 funciones; `test_flujo_completo` está parametrizada por estación, así que son **12 casos**, que son las "12 pruebas" del informe). En `artefactos/models/` está el modelo que **usa el prototipo desplegado** (`modelo_final.joblib` del 23/10/2026).
+- **`prototipo_servidor/dashboard/app.py`**: el dashboard completo del PID, solo como referencia. El prototipo se integra en las líneas de import de `pronostico` (≈17-27) y en la llamada `mostrar_pronostico()` (≈1325). **No lo copies al repo**: el resto es del PID y se conecta a PostgreSQL/MongoDB.
+- **`prototipo_servidor/dashboard/requirements.txt`** y **`lanzador/app.py`**: muestran el entorno del servidor: `xgboost-cpu==3.2.0`, `scikit-learn==1.6.1`, `skforecast==0.24.0`. `inferencia.py` exige sklearn y skforecast exactos y con xgboost solo avisa si la versión difiere.
+- **`prototipo_servidor/estado_git_pid_servidor.txt`** y **`fechas_modificacion_servidor.txt`**: el repo del PID es `https://git.utec.edu.uy/santiago.paulo/proyecto-bdd.git`. El módulo de pronóstico **nunca se commiteó** en ese repo: en el servidor figura como archivo sin seguimiento, y `dashboard/app.py` como modificado. Las fechas de los archivos (23 y 24/10/2026) son la evidencia del despliegue.
+- **`pid/etl/download.py`**: el script de descarga del PID (uno de los TODO). `exportar_datos_originales.py` no está en el servidor.
+- **`servidor_evidencias/`**: todo lo del servidor Slurm. Están los `.sbatch` generados, los `.out` de los jobs 121, 122 y 134, las solicitudes (`submitted/`), los scripts `train_modelo_base_pm25.py` y `train_keras_test.py` y las carpetas de resultados. Incluye:
+  - la prueba básica del servidor del 20/07 (Entregable 1, job 15, imagen con GPU);
+  - el job 121, que terminó sin resultados (intento fallido);
+  - el job 134, que repitió el 122 con resultados idénticos.
+
+## Tareas
+
+[1. Modelo · 2. Prototipo en app/ · 3. Tests originales · 4. Compatibilidad con el servidor ·
+ 5. Evidencias del servidor · 6. Prototipo desplegado · 7. PID — texto completo en el archivo original]
+
+Al terminar, mostrame el resumen, el árbol de rutas cambiadas y los TODO que siguen. No hagas merge a `main` sin mi OK.
+```
+
+Las tareas 1 a 7 quedaron resumidas entre corchetes; el resto es literal. TODO: guardar
+`prompt_segunda_tanda.md` completo en `documentacion/prompts/` si se quiere el texto íntegro.
 
 </details>
 
