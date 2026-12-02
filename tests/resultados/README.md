@@ -15,8 +15,8 @@ Son dos grupos:
 | Ejecución | Entorno | Commit | Resultado | Archivos |
 |---|---|---|---|---|
 | 2026-12-02 15:57 | Windows 11 local, Python 3.13.7, skforecast 0.24.0, scikit-learn 1.6.1, xgboost 3.4.1 | `8a12cb9` | 35 de 35 pasan (solo `src/pm25`) | [`pytest_20261202.txt`](pytest_20261202.txt), [`junit_20261202.xml`](junit_20261202.xml) |
-| 2026-12-02 17:18 | Ídem, xgboost 3.4.1; modelo del servidor | `b0ec3cd` | **49 de 49 pasan** (12 originales + 37) | [`pytest_20261202_xgb341.txt`](pytest_20261202_xgb341.txt), [`junit_20261202_xgb341.xml`](junit_20261202_xgb341.xml) |
-| 2026-12-02 17:18 | Ídem, con **xgboost-cpu 3.2.0** (la versión del servidor) | `b0ec3cd` | **49 de 49 pasan** | [`pytest_20261202_xgb320.txt`](pytest_20261202_xgb320.txt), [`junit_20261202_xgb320.xml`](junit_20261202_xgb320.xml) |
+| 2026-12-02 18:02 | Ídem, xgboost 3.4.1; modelo del servidor | `c289a09` (fuente única) | **49 de 49 pasan** (12 originales + 37) | [`pytest_20261202_xgb341.txt`](pytest_20261202_xgb341.txt), [`junit_20261202_xgb341.xml`](junit_20261202_xgb341.xml) |
+| 2026-12-02 18:02 | Ídem, con **xgboost-cpu 3.2.0** (la versión del servidor) | `c289a09` (fuente única) | **49 de 49 pasan** | [`pytest_20261202_xgb320.txt`](pytest_20261202_xgb320.txt), [`junit_20261202_xgb320.xml`](junit_20261202_xgb320.xml) |
 | TODO | Servidor UTEC (job `verificacion_final_pm25.py`) | TODO | TODO | `experiments/servidor/<fecha_hora>/` |
 
 **Avisos esperados con xgboost 3.2.0:** el pipeline avisa que la versión difiere de la del

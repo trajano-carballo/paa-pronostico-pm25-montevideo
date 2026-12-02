@@ -1,4 +1,4 @@
-# Ejecución: 2026-12-02 17:17:43 -0300 | commit b0ec3cd | Python 3.13.7 | xgboost 3.4.1 | Windows 11 (local)
+# Ejecución: 2026-12-02 18:02:19 -0300 | commit c289a09 | Python 3.13.7 | xgboost 3.4.1 | Windows 11 (local)
 ============================= test session starts =============================
 platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
 rootdir: <repo>
@@ -59,9 +59,9 @@ tests/test_prototipo.py::test_xgboost_distinto_solo_avisa PASSED         [100%]
 
 ============================== warnings summary ===============================
 tests/test_prototipo.py::test_modelo_carga_y_coincide_con_config
-  <repo>\app\pronostico\inferencia.py:78: RuntimeWarning: Modelo serializado en otra plataforma: se adapta rng_state de XGBoost al cargarlo (no afecta las predicciones).
+  <repo>\src\pm25\modelo.py:44: RuntimeWarning: Modelo serializado en otra plataforma: se adapta rng_state de XGBoost al cargarlo (no afecta las predicciones).
     f = cargar_joblib(ruta)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 - generated xml file: <repo>\tests\resultados\junit_20261202_xgb341.xml -
-======================= 49 passed, 1 warning in 15.26s ========================
+======================== 49 passed, 1 warning in 7.97s ========================
