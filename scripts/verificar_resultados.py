@@ -32,6 +32,7 @@ sys.path.insert(0, str(RAIZ / "src"))
 from pm25 import Recursos, origenes_disponibles, predecir  # noqa: E402
 from pm25.config import RUTA_PREDICCIONES, TZ  # noqa: E402
 from pm25.inferencia import armar_entrada  # noqa: E402
+from pm25.modelo import sha256  # noqa: E402
 
 TOL = 0.01
 XGB, LIN, PER = "XGB + meteo (final)", "Lineal + hora", "Persistencia estacional"
@@ -89,10 +90,17 @@ def evaluar(estacion: str, rec: Recursos, guardadas: pd.DataFrame) -> tuple[dict
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--salida", type=Path, help="carpeta donde guardar verificacion.json")
+    ap.add_argument("--modelo", type=Path,
+                    help="otro .joblib a verificar (sin control de SHA-256); por defecto, models/modelo_final.joblib")
     args = ap.parse_args()
 
     warnings.simplefilter("ignore")
-    rec = Recursos.cargar()
+    if args.modelo:
+        from pm25 import cargar_modelo
+        print(f"Modelo: {args.modelo}  sha256={sha256(args.modelo)}")
+        rec = Recursos.cargar(modelo=cargar_modelo(args.modelo, ruta_metadata=None))
+    else:
+        rec = Recursos.cargar()
     guardadas = leer_guardadas()
     ok_global, reporte = True, {}
     for est, esp in ESPERADO.items():

@@ -47,8 +47,9 @@ def main() -> None:
         "descripcion": "Modelo final de pronóstico horario de PM2.5 (t+1 a t+24), entrenado una sola vez "
                        "con Curva de Maroñas 2024-2025 y evaluado sin reentrenar en enero-mayo de 2026.",
         "fecha_registro": date.today().isoformat(),
-        "fecha_entrenamiento": "2026-12-02",
+        "fecha_entrenamiento": "2026-10-23",
         "lugar_entrenamiento": "Google Colab (notebook 07)",
+        "uso": "Es el modelo que usa el prototipo desplegado en el servidor de UTEC (archivo del 23/10/2026 21:08).",
         "origen": "notebooks/07_evaluacion_final.ipynb (sección 5: ajuste; sección 10: guardado)",
         "entorno_entrenamiento": "Google Colab (Linux)",
         "commit_artefactos": git("log", "-1", "--format=%H", "--", "models/modelo_final.joblib"),
@@ -61,6 +62,11 @@ def main() -> None:
         "entradas": [ficha(r) for r in ENTRADAS],
         "resultados": [ficha(r) for r in RESULTADOS],
         "notas": [
+            "fit_date del forecaster: 2026-10-24 00:05:55 UTC (2026-10-23 21:05 en Montevideo).",
+            "Una nueva ejecución del notebook 07 el 2026-12-02 en Google Colab dio predicciones idénticas "
+            "(SHA-256 de aquel archivo: f3bdd4434004d2958a0e5b0bae4b21d6b56140370051074d7a7509fb58c5ed29). "
+            "El booster de XGBoost es idéntico byte a byte; solo cambian metadatos de skforecast "
+            "(creation_date, fit_date y python_version).",
             "El modelo guardado es equivalente al del backtesting de la sección 4 del notebook 07: mismos datos, "
             "configuración y semilla (ver la sección 10 de ese notebook).",
             "XGBoost guarda el estado de su generador aleatorio (rng_state) en un formato que depende de la "
