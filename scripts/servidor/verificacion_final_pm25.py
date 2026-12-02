@@ -5,17 +5,21 @@ Ejecutar con: submit_cpu verificacion_final_pm25.py   (copiado antes a /app/trai
 Sigue el patrón de train_modelo_base_pm25.py (experiments/servidor/scripts/):
 - corre dentro de la imagen tensorflow_ngc_24.04_tf2_py3_mlcv.sif, que trae Python 3.10;
 - deja sus resultados en /outputs/runs/<RUN_ID>/ (en JupyterLab: /app/train/outputs/runs/);
-- el log del job queda en /app/train/outputs/logs/.
+- el log del job queda en /app/train/outputs/logs/;
+- guarda el código del repo y los paquetes que instala en /outputs/.repo_pm25 y /outputs/.libs_pm25
+  (en JupyterLab: /app/train/outputs/.repo_pm25 y .libs_pm25), la misma carpeta donde ya se escriben
+  los resultados, para no depender de permisos sobre /work/train (el job 141 falló por eso).
 
 Pasos:
 1. Baja el repo del proyecto desde GitHub en un commit fijo (el del tag de entrega, o main).
 2. Si faltan, instala xgboost-cpu 3.2.0 (la del dashboard del servidor; xgboost 3.4.1 exige
-   Python 3.12), scikit-learn 1.6.1, skforecast 0.24.0 y pytest en una carpeta propia del
-   workspace, sin tocar los paquetes de la imagen.
+   Python 3.12), scikit-learn 1.6.1, skforecast 0.24.0, pytest y un pyarrow compatible con
+   NumPy 2 (>= 16) en una carpeta propia, sin tocar los paquetes de la imagen. El pyarrow de la
+   imagen está compilado con NumPy 1.x y daba el aviso "_ARRAY_API not found" (job 142).
 3. Corre pytest con toda la suite (las 12 pruebas originales del prototipo + las agregadas en la
    entrega final) y scripts/verificar_resultados.py con el modelo guardado (no reentrena).
    Guarda las dos salidas en la carpeta del run.
-4. Escribe run_info.txt con fecha, usuario, job, commit, configuración y resultado.
+4. Escribe run_info.txt con fecha, usuario, job, log de Slurm, commit, configuración y resultado.
 """
 import hashlib
 import importlib.metadata as md
@@ -34,7 +38,6 @@ print('Verificación iniciada', flush=True)
 INICIO = datetime.now().astimezone()
 
 # --- Carpeta de resultados propia por ejecución ---
-WORK = Path(os.environ.get('PM25_WORK', '/work'))
 OUTPUTS = Path(os.environ.get('PM25_OUTPUTS', '/outputs'))
 RUN_ID = INICIO.strftime('%Y%m%d_%H%M%S')
 OUTPUT_DIR = OUTPUTS / 'runs' / RUN_ID
@@ -44,9 +47,11 @@ print('Carpeta de resultados:', OUTPUT_DIR, flush=True)
 SEMILLA = 42
 REPO = 'trajano-carballo/paa-pronostico-pm25-montevideo'
 REFS = ['v1.0-entrega-final', 'main']      # se usa el primero que exista
-LIBS = WORK / 'train' / '.libs_pm25'        # paquetes de este job (no toca la imagen)
-CODIGO = WORK / 'train' / '.repo_pm25'      # código del repo, por commit
-PAQUETES = {'xgboost-cpu': '3.2.0', 'scikit-learn': '1.6.1', 'skforecast': '0.24.0', 'pytest': None}
+LIBS = OUTPUTS / '.libs_pm25'               # paquetes de este job (no toca la imagen)
+CODIGO = OUTPUTS / '.repo_pm25'             # código del repo, por commit
+# versión exacta ('3.2.0'), mínima ('>=16') o cualquiera (None)
+PAQUETES = {'xgboost-cpu': '3.2.0', 'scikit-learn': '1.6.1', 'skforecast': '0.24.0', 'pytest': None,
+            'pyarrow': '>=16'}
 
 
 def sh256(ruta):
@@ -108,7 +113,24 @@ def version(paquete):
     return None
 
 
-faltan = [f'{p}=={v}' if v else p for p, v in PAQUETES.items() if version(p) is None or (v and version(p) != v)]
+def cumple(paquete, requisito):
+    instalada = version(paquete)
+    if instalada is None:
+        return False
+    if requisito is None:
+        return True
+    if requisito.startswith('>='):
+        return int(instalada.split('.')[0]) >= int(requisito[2:])
+    return instalada == requisito
+
+
+def especificacion(paquete, requisito):
+    if requisito is None:
+        return paquete
+    return f'{paquete}{requisito}' if requisito.startswith('>=') else f'{paquete}=={requisito}'
+
+
+faltan = [especificacion(p, v) for p, v in PAQUETES.items() if not cumple(p, v)]
 if faltan:
     print('Instalando:', faltan, flush=True)
     subprocess.run([sys.executable, '-m', 'pip', 'install', '--quiet', '--upgrade', '--target', str(LIBS), *faltan],
@@ -158,14 +180,39 @@ resultado = 'OK' if rc_tests == 0 and rc_verif == 0 and originales_ok == len(ori
 FIN = datetime.now().astimezone()
 SLURM_JOB_ID = os.environ.get('SLURM_JOB_ID', 'no_slurm')
 SLURM_JOB_NAME = os.environ.get('SLURM_JOB_NAME', 'no_slurm')
+
+
+def quien_corre():
+    """Usuario que corre el job. Dentro del contenedor USER puede estar vacío (job 142): se usa el nombre
+    del uid y, si no tiene, el uid; si no hay uid (otro sistema), el grupo."""
+    nombre = os.environ.get('USER') or os.environ.get('LOGNAME')
+    if nombre:
+        return nombre
+    if hasattr(os, 'getuid'):
+        try:
+            import pwd
+            return pwd.getpwuid(os.getuid()).pw_name
+        except (ImportError, KeyError):
+            return f'uid={os.getuid()}'
+    return 'grp01'
+
+
+def log_de_slurm():
+    """Ruta del .out del job (la define el --output del .sbatch que genera submit_cpu)."""
+    ruta = OUTPUTS / 'logs' / f'{SLURM_JOB_NAME}_{SLURM_JOB_ID}.out'
+    return str(ruta) if ruta.exists() else f'{ruta} (no encontrado al terminar)'
+
 with open(OUTPUT_DIR / 'run_info.txt', 'w', encoding='utf-8') as f:
     f.write(f'run_id={RUN_ID}\n')
     f.write('tarea=verificacion final: pytest + scripts/verificar_resultados.py (modelo guardado, sin reentrenar)\n')
-    f.write(f'usuario={os.environ.get("USER", "")}\n')
+    f.write(f'usuario={quien_corre()}\n')
+    f.write(f'uid={os.getuid() if hasattr(os, "getuid") else ""}\n')
     f.write(f'grupo=grp01\n')
     f.write(f'nodo={platform.node()}\n')
     f.write(f'slurm_job_id={SLURM_JOB_ID}\n')
     f.write(f'slurm_job_name={SLURM_JOB_NAME}\n')
+    f.write(f'slurm_log_file={log_de_slurm()}\n')
+    f.write(f'cuda_visible_devices={os.environ.get("CUDA_VISIBLE_DEVICES", "no definida")}\n')
     f.write(f'cpus={os.environ.get("SLURM_CPUS_PER_TASK", "")}\n')
     f.write(f'inicio={INICIO:%Y-%m-%d %H:%M:%S %z}\n')
     f.write(f'fin={FIN:%Y-%m-%d %H:%M:%S %z}\n')
