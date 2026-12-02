@@ -1,0 +1,143 @@
+{
+  "descripcion": "Modelo final de pronóstico horario de PM2.5 (t+1 a t+24), entrenado una sola vez con Curva de Maroñas 2024-2025 y evaluado sin reentrenar en enero-mayo de 2026.",
+  "fecha_registro": "2026-12-02",
+  "fecha_entrenamiento": "TODO: no quedó registrada en modelo_final_info.json. El modelo se generó con el notebook 07 en Google Colab y se descargó el 2026-12-02.",
+  "origen": "notebooks/07_evaluacion_final.ipynb (sección 5: ajuste; sección 10: guardado)",
+  "entorno_entrenamiento": "Google Colab (Linux)",
+  "commit_artefactos": "0ee0e73e1851df9effa31b26c647e4f484323024",
+  "semilla": 42,
+  "versiones": {
+    "skforecast": "0.24.0",
+    "sklearn": "1.6.1",
+    "xgboost": "3.4.1"
+  },
+  "hiperparametros": {
+    "learning_rate": 0.01,
+    "max_depth": 7,
+    "n_estimators": 300,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+  },
+  "modelo_final_info": {
+    "modelo": "XGBRegressor",
+    "estrategia": "recursiva",
+    "semilla": 42,
+    "entrenamiento": "2024-01-01 00:00 a 2025-12-31 23:00 (Curva de Maroñas)",
+    "variables": [
+      "hora",
+      "temperatura",
+      "humedad",
+      "velocidad_viento_ms",
+      "viento_u",
+      "viento_v",
+      "visibilidad_km"
+    ],
+    "rezagos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      48,
+      168
+    ],
+    "steps": 24,
+    "versiones": {
+      "skforecast": "0.24.0",
+      "sklearn": "1.6.1",
+      "xgboost": "3.4.1"
+    }
+  },
+  "artefactos": {
+    "modelo": {
+      "ruta": "models/modelo_final.joblib",
+      "sha256": "f3bdd4434004d2958a0e5b0bae4b21d6b56140370051074d7a7509fb58c5ed29",
+      "bytes": 2185341
+    },
+    "modelo_info": {
+      "ruta": "models/modelo_final_info.json",
+      "sha256": "606893e3c0311c4285db9c8133ed1219d13e67d298e24a3a3abb1e2fac54fde2",
+      "bytes": 550
+    }
+  },
+  "entradas": [
+    {
+      "ruta": "configs/modelo_final.json",
+      "sha256": "0d84e40422561b3ee183aaccdb778b4c5b72b0c9ecd202bb3d0c610c6d947cc0",
+      "bytes": 793
+    },
+    {
+      "ruta": "data/raw/pm25_original.csv.gz",
+      "sha256": "fe95e2acd0897904e96fdd3df177d63603a8c1d169d153e268f5bd16548ed749",
+      "bytes": 3800942,
+      "filas": 1314267
+    },
+    {
+      "ruta": "data/raw/meteorologia_original.csv",
+      "sha256": "42d4e6ccbe4082f66e95c729096a165f588da96984559e7561060f275f661dae",
+      "bytes": 1109894,
+      "filas": 20977
+    },
+    {
+      "ruta": "data/processed/pm25_horario_preprocesado.csv",
+      "sha256": "b33510861d6d5a3a07bfeb74789000c6149f081960f35edc82983cf51bfec5e3",
+      "bytes": 2279570,
+      "filas": 24504
+    },
+    {
+      "ruta": "data/processed/meteorologia_horaria_preprocesada.csv",
+      "sha256": "9b994f628194cc9c619777f16ec6c913e41a7b6f0967caedb57a1bc3f699bbef",
+      "bytes": 2217608,
+      "filas": 21024
+    }
+  ],
+  "resultados": [
+    {
+      "ruta": "results/predicciones_test_2026.csv.gz",
+      "sha256": "7c7e0eb7d6e7d066a0f5df5975dcddb980201224c91ccc7e6ae54bde9f4df99d",
+      "bytes": 3872393,
+      "filas": 161904
+    },
+    {
+      "ruta": "results/sensibilidad_metricas_globales.csv",
+      "sha256": "ab3438b8629ce8ae584aefa5b2f10afa74e39b4c5fd2b6828640eb9e15e00e02",
+      "bytes": 1024,
+      "filas": 12
+    },
+    {
+      "ruta": "results/sensibilidad_rmse_por_horizonte.csv",
+      "sha256": "b2da14ee96ced0977d957eea3403034e41616c86ef92560cbb27383944e17e9e",
+      "bytes": 282,
+      "filas": 7
+    },
+    {
+      "ruta": "results/sensibilidad_predicciones.csv.gz",
+      "sha256": "3201f0524575136e1f6601a840390a4f0d4cd757092f3ff3abe13ebbb1faf4af",
+      "bytes": 7741901,
+      "filas": 323808
+    }
+  ],
+  "notas": [
+    "El modelo guardado es equivalente al del backtesting de la sección 4 del notebook 07: mismos datos, configuración y semilla (ver la sección 10 de ese notebook).",
+    "XGBoost guarda el estado de su generador aleatorio (rng_state) en un formato que depende de la plataforma. En Windows, src/pm25/modelo.py lo adapta en memoria al cargar; no afecta las predicciones y el archivo no se modifica. En Linux (Colab, servidor) se carga directamente."
+  ]
+}
