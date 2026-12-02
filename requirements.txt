@@ -20,3 +20,4 @@ pytest==9.2.0
 
 # Prototipo (módulo «Pronóstico PM2,5»)
 streamlit==1.68.0
+plotly==5.24.1

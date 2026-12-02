@@ -21,7 +21,9 @@ UMBRAL_24H = 25.0                       # Decreto 135/021, media de 24 horas (µ
 ESTACIONES = ("Curva de Maroñas", "Museo Romántico")
 INICIO_PRUEBA = pd.Timestamp("2026-01-01", tz=TZ)
 
-RAIZ = Path(os.environ.get("PM25_RAIZ", Path(__file__).resolve().parent / "artefactos"))
+# Adaptación al repo del PAA: los artefactos se leen de la raíz del repo (models/, configs/,
+# data/processed/). En el servidor estaban copiados en pronostico/artefactos/.
+RAIZ = Path(os.environ.get("PM25_RAIZ", Path(__file__).resolve().parents[2]))
 RUTA_MODELO = RAIZ / "models" / "modelo_final.joblib"
 RUTA_CONFIG = RAIZ / "configs" / "modelo_final.json"
 RUTA_PM25 = RAIZ / "data" / "processed" / "pm25_horario_preprocesado.csv"
@@ -65,7 +67,15 @@ def cargar_modelo(ruta: Path = RUTA_MODELO, cfg: dict | None = None):
     verificar_versiones(cfg)
     if not Path(ruta).exists():
         raise EntradaInvalida(f"No se encontró el modelo en {ruta}")
-    f = joblib.load(ruta)
+    try:
+        f = joblib.load(ruta)
+    except Exception as e:
+        # Adaptación al repo del PAA: el modelo se guardó en Linux; en Windows se carga con la
+        # compatibilidad de src/pm25/modelo.py (no cambia las predicciones).
+        if "corrupted" not in str(e):
+            raise
+        from pm25.modelo import cargar_joblib
+        f = cargar_joblib(ruta)
     if not hasattr(f, "predict") or not getattr(f, "is_fitted", False):
         raise EntradaInvalida("El archivo no contiene un modelo entrenado")
     esperadas = ["hora"] + cfg["exog_meteo"]

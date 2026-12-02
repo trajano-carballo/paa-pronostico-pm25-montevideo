@@ -1,6 +1,10 @@
 """Pruebas del pipeline de inferencia (guía PAA, sección 4.5).
 
 Ejecutar desde proyecto-bdd:  pytest -q pronostico/tests/test_inferencia.py
+
+Son las 12 pruebas originales del módulo desplegado en el servidor (las que cita el informe).
+Adaptación al repo del PAA: solo cambia la ruta de import (app/ en lugar de proyecto-bdd/).
+Desde la raíz de este repo:  pytest -q tests/test_prototipo.py
 """
 import sys
 import warnings
@@ -10,7 +14,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app"))
 from pronostico import inferencia as inf  # noqa: E402
 
 warnings.filterwarnings("ignore")

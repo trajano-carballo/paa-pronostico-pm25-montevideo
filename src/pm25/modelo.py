@@ -35,6 +35,11 @@ def cargar_modelo(ruta: Path = RUTA_MODELO, ruta_metadata: Path | None = RUTA_ME
         if obtenido != esperado:
             raise ValueError(f"El SHA-256 del modelo no coincide con metadata.json: {obtenido} != {esperado}")
 
+    return cargar_joblib(ruta)
+
+
+def cargar_joblib(ruta: Path):
+    """joblib.load con compatibilidad Linux -> Windows para el modelo de XGBoost (ver abajo)."""
     import xgboost
     try:
         return joblib.load(ruta)
