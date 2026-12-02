@@ -46,6 +46,6 @@ dashboard lo importa y llama a `mostrar_pronostico()` (líneas ≈17–27 y ≈1
 | Fechas de despliegue | 23/10/2026 21:00–21:08: artefactos y modelo (`modelo_final.joblib`, 21:08). 24/10/2026: `inferencia.py` (08:00), `dashboard/requirements.txt` (08:12), `tests/test_inferencia.py` (08:14), `dashboard/app.py` (08:20) y `vista.py` (11:46) |
 | Modelo que usa | `modelo_final.joblib` SHA-256 `9ed0fed7…`, el mismo que [`models/`](../../models/) de este repo |
 | Entorno | `xgboost-cpu==3.2.0`, `scikit-learn==1.6.1`, `skforecast==0.24.0` (`dashboard/requirements.txt` y lanzador) |
-| Versión versionada | El módulo **se desplegó sin commit** en el repo del PID. Su versión versionada es la de [`app/`](../../app/) en este repo (copia del servidor, solo con las rutas adaptadas), con sus 12 pruebas en [`tests/test_prototipo.py`](../../tests/test_prototipo.py) |
+| Versión versionada | El módulo **se desplegó sin commit** en el repo del PID. Su versión versionada es la de [`app/`](../../app/) en este repo (misma interfaz; `inferencia.py` es una capa fina sobre `src/pm25/`). La copia exacta, sin modificar, está en [`prototipo_desplegado_20261024/`](prototipo_desplegado_20261024/), con sus 12 pruebas en [`tests/test_prototipo.py`](../../tests/test_prototipo.py) |
 | Fuente de esta evidencia | `estado_git_pid_servidor.txt` y `fechas_modificacion_servidor.txt`, relevados en el servidor y entregados por César Carballo (2026-12-02) |
 | Logs del servicio y captura | TODO: logs de Streamlit del servidor, si se conservan; la captura es la Figura 6 del informe |

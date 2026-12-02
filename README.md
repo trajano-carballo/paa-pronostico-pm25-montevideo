@@ -34,7 +34,7 @@ datos ya exportados y no necesita el warehouse ni el código del PID.
 
 | Componente | Viene de | En este repo |
 |---|---|---|
-| Warehouse, ETL de PM2.5 y METAR, export de datos crudos | PID | Los CSV exportados (`data/raw/`), su reporte y una copia de `etl/download.py` en [`scripts/pid/`](scripts/pid/README.md). El export del warehouse (`exportar_datos_originales.py`) no está en el servidor (TODO). |
+| Warehouse, ETL de PM2.5 y METAR, export de datos crudos | PID | Los CSV exportados (`data/raw/`), su reporte y una copia de `etl/download.py` en [`scripts/pid/`](scripts/pid/README.md). Los datos de 2026 se cargaron en el warehouse del PID en un entorno local del equipo y desde ahí se exportó `data/raw/`; el script de exportación no se conserva en este repo. |
 | Dashboard base (Streamlit) alojado en el servidor de UTEC, con PostgreSQL y MongoDB | PID | No. El dashboard sigue en el PID. Solo se describe cómo integra el módulo de pronóstico. |
 | Preprocesamiento para el modelo (top-coding, horas válidas, interpolación) | **Nuevo en el PAA** | `notebooks/01`, `notebooks/05`, `data/processed/` |
 | Selección de modelos, evaluación final y prueba de sensibilidad | **Nuevo en el PAA** | `notebooks/03` a `notebooks/08` |

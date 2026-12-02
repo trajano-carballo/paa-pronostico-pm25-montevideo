@@ -20,7 +20,7 @@ MongoDB: lee `models/`, `configs/` y `data/processed/` del repo.
 
 | Archivo | Origen | Cambios respecto del servidor |
 |---|---|---|
-| `pronostico/inferencia.py` | Servidor UTEC, `/app/proyecto-bdd/pronostico/` (24/10/2026) | Solo dos adaptaciones: (1) `RAIZ` apunta a la raíz de este repo, en vez de `pronostico/artefactos/` (así no se duplican el modelo ni los datos); (2) si el modelo no carga en Windows, usa la compatibilidad de `src/pm25` (el modelo se guardó en Linux). La lógica no cambió. |
+| `pronostico/inferencia.py` | Servidor UTEC, `/app/proyecto-bdd/pronostico/` (24/10/2026) | Pasó a ser una **capa fina sobre `src/pm25/`**, la fuente única del pipeline, con la misma interfaz (mismas funciones, argumentos y salidas; los errores de entrada siguen siendo `EntradaInvalida`). Se verificó que da salidas idénticas en todos los orígenes. La copia exacta de lo desplegado está en [`experiments/servidor/prototipo_desplegado_20261024/`](../experiments/servidor/prototipo_desplegado_20261024/). |
 | `pronostico/vista.py` | Ídem | Ninguno |
 | `pronostico/__init__.py` | Ídem | Ninguno |
 | `app.py` | Nuevo | Arranque mínimo: configura la página y llama a `mostrar_pronostico()`. En el servidor, eso lo hace `dashboard/app.py` del PID. |
@@ -45,7 +45,8 @@ Solo ofrece momentos con la ventana y la meteorología completas: 3.289 en Curva
   - Curva de Maroñas, 10/03/2026 08:00: promedio pronosticado 10,0 µg/m³ y medido 12,5 µg/m³;
   - Museo Romántico, 02/04/2026 08:00: promedio pronosticado 17,4 µg/m³ y medido 10,2 µg/m³.
 - `streamlit run app/app.py` levanta y responde (health `ok`).
-- Da los mismos orígenes y las mismas predicciones que `src/pm25/`.
+- Después de pasar `inferencia.py` a capa fina, las salidas, los resúmenes y los orígenes son idénticos a los
+  del módulo desplegado en los 3.289 + 3.111 orígenes, y `verificar_resultados.py` sigue dando todo igual.
 
 **Aviso conocido:** Streamlit 1.68 avisa que `use_container_width` (usado en `vista.py`) está
 deprecado. Funciona igual. No se cambió `vista.py`, para que siga siendo la copia de lo desplegado.
