@@ -46,7 +46,6 @@ datos ya exportados y no necesita el warehouse ni el código del PID.
 
 ```text
 README.md                 este archivo
-CONTRIBUCIONES.md         qué hizo cada integrante
 registro_uso_IA.md        registro de uso de IA generativa
 requirements.txt          dependencias con versiones fijadas
 configs/                  configuración congelada del modelo final
@@ -226,5 +225,4 @@ final ahí: [`documentacion/instrucciones_servidor.md`](documentacion/instruccio
 - Preprocesamiento: [`documentacion/preprocesamiento.md`](documentacion/preprocesamiento.md)
 - Trabajos relacionados y referencias: [`documentacion/trabajos_relacionados/referencias.md`](documentacion/trabajos_relacionados/referencias.md)
 - Constancia de seguimiento del tutor: TODO (`documentacion/constancia_tutor.pdf`)
-- Cómo suma cada integrante su commit: [`documentacion/instrucciones_integrantes.md`](documentacion/instrucciones_integrantes.md)
 - Documentos reemplazados: [`documentacion/historico/`](documentacion/historico/)
