@@ -21,7 +21,8 @@ El preprocesamiento se explica en [`../documentacion/preprocesamiento.md`](../do
 Los dos conjuntos se cargaron en el warehouse del Proyecto de Ingeniería de Datos (PID) con su ETL
 y se exportaron a `raw/` sin modificar. Los scripts de descarga y exportación
 (`etl/download.py` y `scripts/exportar_datos_originales.py`) son del repo del PID.
-TODO: enlace al repo del PID y copia de esos dos scripts.
+Repo del PID: <https://git.utec.edu.uy/santiago.paulo/proyecto-bdd.git>. `etl/download.py` está
+copiado en [`../scripts/pid/`](../scripts/pid/README.md). Los datos de 2026 se cargaron en el warehouse del PID en un entorno local del equipo, y desde ahí se exportaron los archivos de `data/raw/`. El script de exportación (`scripts/exportar_datos_originales.py`) no se conserva en este repo.
 
 **Licencia:** TODO: confirmar la licencia de cada fuente (catálogo de datos abiertos de la
 Intendencia e Iowa Environmental Mesonet) y citarla acá.

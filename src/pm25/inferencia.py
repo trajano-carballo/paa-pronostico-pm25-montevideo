@@ -105,34 +105,50 @@ def rango_origenes(estacion: str, rec: Recursos) -> tuple[pd.Timestamp, pd.Times
     """
     if estacion not in rec.series:
         raise EntradaInvalida(f"Estación desconocida: {estacion!r}. Opciones: {list(ESTACIONES)}")
-    idx = rec.series[estacion].index
-    primero = max(pd.Timestamp(CORTE_TEST, tz=TZ) - H, idx[0] + (_largo_ventana(rec.cfg) - 1) * H)
-    return primero, idx[-1] - rec.cfg["steps"] * H
+    return rango_serie(rec.series[estacion].index, rec.cfg)
+
+
+def rango_serie(idx: pd.DatetimeIndex, cfg: dict) -> tuple[pd.Timestamp, pd.Timestamp]:
+    """Primer y último origen posibles para una serie con índice horario `idx`."""
+    primero = max(pd.Timestamp(CORTE_TEST, tz=TZ) - H, idx[0] + (_largo_ventana(cfg) - 1) * H)
+    return primero, idx[-1] - cfg["steps"] * H
+
+
+def armar_entrada_serie(serie_modelo: pd.Series, meteo: pd.DataFrame, origen, cfg: dict,
+                        nombre: str = "la serie") -> tuple[pd.Series, pd.DataFrame]:
+    """(ventana de 168 h, exógenas de las 24 h siguientes), validadas, a partir de una serie de pm25_modelo."""
+    o = _a_timestamp(origen)
+    primero, ultimo = rango_serie(serie_modelo.index, cfg)
+    if not primero <= o <= ultimo:
+        raise EntradaInvalida(f"Origen fuera de rango para {nombre}: {o} (válido de {primero} a {ultimo})")
+    largo, steps = _largo_ventana(cfg), cfg["steps"]
+    ventana = serie_modelo.loc[o - (largo - 1) * H: o]
+    idx_fut = pd.date_range(start=o + H, periods=steps, freq="h")
+    exog = datos.exogenas(idx_fut, meteo)
+    validar_ventana(ventana, o, cfg)
+    validar_exogenas(exog, o, cfg)
+    return ventana, exog
 
 
 def armar_entrada(estacion: str, origen, rec: Recursos) -> tuple[pd.Series, pd.DataFrame]:
     """Devuelve (ventana de 168 h de pm25_modelo, exógenas de las 24 h siguientes), validadas."""
-    o = _a_timestamp(origen)
-    primero, ultimo = rango_origenes(estacion, rec)
-    if not primero <= o <= ultimo:
-        raise EntradaInvalida(f"Origen fuera de rango para {estacion}: {o} (válido de {primero} a {ultimo})")
-    largo, steps = _largo_ventana(rec.cfg), rec.cfg["steps"]
-    ventana = rec.series[estacion]["pm25_modelo"].loc[o - (largo - 1) * H: o]
-    idx_fut = pd.date_range(start=o + H, periods=steps, freq="h")
-    exog = datos.exogenas(idx_fut, rec.meteo)
-    validar_ventana(ventana, o, rec.cfg)
-    validar_exogenas(exog, o, rec.cfg)
-    return ventana, exog
+    rango_origenes(estacion, rec)  # valida la estación
+    return armar_entrada_serie(rec.series[estacion]["pm25_modelo"], rec.meteo, origen, rec.cfg, estacion)
+
+
+def origenes_validos(serie_modelo: pd.Series, meteo: pd.DataFrame, cfg: dict) -> pd.DatetimeIndex:
+    """Orígenes del período de prueba con la ventana de 168 h y la meteorología de 24 h completas."""
+    primero, ultimo = rango_serie(serie_modelo.index, cfg)
+    ok = (datos.ventana_completa(serie_modelo, _largo_ventana(cfg))
+          & datos.meteo_completa_siguientes(serie_modelo.index, meteo, cfg["steps"]))
+    ok = ok[(ok.index >= primero) & (ok.index <= ultimo)]
+    return ok.index[ok.to_numpy()]
 
 
 def origenes_disponibles(estacion: str, rec: Recursos) -> pd.DatetimeIndex:
     """Orígenes del período de prueba con la ventana de 168 h y la meteorología de 24 h completas."""
-    primero, ultimo = rango_origenes(estacion, rec)
-    s = rec.series[estacion]["pm25_modelo"]
-    ok = (datos.ventana_completa(s, _largo_ventana(rec.cfg))
-          & datos.meteo_completa_siguientes(s.index, rec.meteo, rec.cfg["steps"]))
-    ok = ok[(ok.index >= primero) & (ok.index <= ultimo)]
-    return ok.index[ok.to_numpy()]
+    rango_origenes(estacion, rec)  # valida la estación
+    return origenes_validos(rec.series[estacion]["pm25_modelo"], rec.meteo, rec.cfg)
 
 
 # --- Pronóstico -----------------------------------------------------------------------------

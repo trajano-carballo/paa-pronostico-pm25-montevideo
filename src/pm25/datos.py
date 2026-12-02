@@ -22,6 +22,8 @@ def _leer(ruta: Path, columnas: tuple[str, ...]) -> pd.DataFrame:
     if faltan:
         raise ValueError(f"Faltan columnas en {Path(ruta).name}: {faltan}")
     df["hora"] = pd.to_datetime(df["hora"], utc=True).dt.tz_convert(TZ)
+    if df.duplicated(subset=[c for c in ("estacion", "hora") if c in df.columns]).any():
+        raise ValueError(f"Hay horas duplicadas en {Path(ruta).name}")
     return df
 
 
@@ -35,7 +37,7 @@ def cargar_series(ruta_pm25: Path = RUTA_PM25) -> dict[str, pd.DataFrame]:
 def cargar_meteo(cfg: dict, ruta_meteo: Path = RUTA_METEO) -> pd.DataFrame:
     """Variables meteorológicas de SUMU indexadas por hora (comunes a las dos estaciones)."""
     met = _leer(ruta_meteo, ("hora", *cfg["exog_meteo"]))
-    return met.set_index("hora").sort_index()[list(cfg["exog_meteo"])]
+    return met.set_index("hora").sort_index()[list(cfg["exog_meteo"])].asfreq("h")
 
 
 def exogenas(idx: pd.DatetimeIndex, meteo: pd.DataFrame) -> pd.DataFrame:

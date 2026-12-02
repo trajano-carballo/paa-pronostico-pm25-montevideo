@@ -248,3 +248,86 @@ revisar por el equipo antes del merge a `main`.
 
 ---
 
+
+### 2026-12-02 — Segunda tanda: prototipo, modelo del servidor y evidencias (Claude Code)
+
+- **Herramienta y modelo:** Claude Code (Anthropic), modelo Claude Opus 5.5 (`claude-opus-5-5`), extensión de VS Code.
+- **Quién la usó:** César Carballo.
+- **Datos compartidos:** el repositorio y `_entrantes/segunda_tanda/`, con el módulo del
+  prototipo, el modelo del servidor, los logs Slurm del grupo y `download.py` del PID. No se
+  compartieron credenciales: `dashboard/app.py` del PID se usó solo como referencia y no se copió.
+
+**Prompts (literales):** primero, dos mensajes cortos entre tandas. Después, el documento de la segunda tanda.
+
+<details>
+<summary>Mensajes entre tandas</summary>
+
+```text
+Sacá de CONTRIBUCIONES.md la línea "(Las filas de Gael y Bruno las agregan ellos desde su cuenta.)" para que el archivo termine en la fila de César con un salto de línea. Commit y push directo a main ahora, antes de que Gael y Bruno hagan su commit.
+```
+
+Mensaje anterior (aprobación del merge):
+
+```text
+OK al merge y al push. Antes del merge, en entrega-final:
+
+1. Reemplazá CONTRIBUCIONES.md por exactamente esto (con salto de línea al final del archivo):
+[texto de CONTRIBUCIONES.md, tal como quedó en el repo]
+
+2. Fecha de entrenamiento del modelo: 2026-12-02, en Google Colab (notebook 07). Agregala en models/metadata.json.
+3. La prueba en Linux con WSL dejala; la cubre el job del servidor.
+
+Después hacé el merge y el push. Cualquier cambio posterior, en una rama nueva creada desde main actualizado (git pull primero).
+```
+
+</details>
+
+<details>
+<summary>prompt_segunda_tanda.md</summary>
+
+```text
+Segunda tanda. Descomprimí `segunda_tanda.zip` en `_entrantes/segunda_tanda/`. Viene del servidor de UTEC (JupyterLab en `/app`): ahí corre el dashboard del PID con el prototipo integrado. Trabajá en una rama nueva creada desde `main` actualizado (`git pull` primero), porque Gael y Bruno están commiteando en `main`.
+
+## Qué hay en `_entrantes/segunda_tanda/`
+
+- **`prototipo_servidor/pronostico/`**: el módulo «Pronóstico PM2,5» tal como corre en el servidor (`inferencia.py`, `vista.py`, `__init__.py`) y sus pruebas (`tests/test_inferencia.py`: 11 funciones; `test_flujo_completo` está parametrizada por estación, así que son **12 casos**, que son las "12 pruebas" del informe). En `artefactos/models/` está el modelo que **usa el prototipo desplegado** (`modelo_final.joblib` del 23/10/2026).
+- **`prototipo_servidor/dashboard/app.py`**: el dashboard completo del PID, solo como referencia. El prototipo se integra en las líneas de import de `pronostico` (≈17-27) y en la llamada `mostrar_pronostico()` (≈1325). **No lo copies al repo**: el resto es del PID y se conecta a PostgreSQL/MongoDB.
+- **`prototipo_servidor/dashboard/requirements.txt`** y **`lanzador/app.py`**: muestran el entorno del servidor: `xgboost-cpu==3.2.0`, `scikit-learn==1.6.1`, `skforecast==0.24.0`. `inferencia.py` exige sklearn y skforecast exactos y con xgboost solo avisa si la versión difiere.
+- **`prototipo_servidor/estado_git_pid_servidor.txt`** y **`fechas_modificacion_servidor.txt`**: el repo del PID es `https://git.utec.edu.uy/santiago.paulo/proyecto-bdd.git`. El módulo de pronóstico **nunca se commiteó** en ese repo: en el servidor figura como archivo sin seguimiento, y `dashboard/app.py` como modificado. Las fechas de los archivos (23 y 24/10/2026) son la evidencia del despliegue.
+- **`pid/etl/download.py`**: el script de descarga del PID (uno de los TODO). `exportar_datos_originales.py` no está en el servidor.
+- **`servidor_evidencias/`**: todo lo del servidor Slurm. Están los `.sbatch` generados, los `.out` de los jobs 121, 122 y 134, las solicitudes (`submitted/`), los scripts `train_modelo_base_pm25.py` y `train_keras_test.py` y las carpetas de resultados. Incluye:
+  - la prueba básica del servidor del 20/07 (Entregable 1, job 15, imagen con GPU);
+  - el job 121, que terminó sin resultados (intento fallido);
+  - el job 134, que repitió el 122 con resultados idénticos.
+
+## Tareas
+
+[1. Modelo · 2. Prototipo en app/ · 3. Tests originales · 4. Compatibilidad con el servidor ·
+ 5. Evidencias del servidor · 6. Prototipo desplegado · 7. PID — texto completo en el archivo original]
+
+Al terminar, mostrame el resumen, el árbol de rutas cambiadas y los TODO que siguen. No hagas merge a `main` sin mi OK.
+```
+
+Las tareas 1 a 7 quedaron resumidas entre corchetes; el resto es literal. TODO: guardar
+`prompt_segunda_tanda.md` completo en `documentacion/prompts/` si se quiere el texto íntegro.
+
+</details>
+
+**Respuesta (resumen fiel):** la herramienta hizo esto en la rama `segunda-tanda`:
+- **Modelo del servidor:** verificó que da las mismas métricas, casos comunes y predicciones. Comprobó que su booster de XGBoost es idéntico byte a byte al reentrenado el 2026-12-02 (solo cambian fechas y la versión de Python en los metadatos de skforecast). Lo puso en `models/`.
+- **Prototipo y pruebas:** copió el módulo a `app/` y las 12 pruebas a `tests/test_prototipo.py`, con dos adaptaciones: rutas y carga en Windows.
+- **Versiones:** agregó a `src/pm25` el mismo control de versiones que el módulo, y comprobó con xgboost-cpu 3.2.0 que todo coincide.
+- **Servidor:** copió las evidencias de los jobs 15, 121, 122 y 134 y escribió `verificacion_final_pm25.py` para `submit_cpu`.
+- **Documentación:** documentó el despliegue y el PID.
+
+**Uso dado:** los archivos quedaron en la rama `segunda-tanda`, a revisar por el equipo antes del merge.
+
+**Cómo se verificó:**
+- 49 de 49 pruebas pasan, con xgboost 3.4.1 y con xgboost-cpu 3.2.0;
+- `verificar_resultados.py` coincide con el informe usando el modelo del servidor;
+- `streamlit run app/app.py` levanta, y AppTest responde con una fecha de cada estación;
+- el job del servidor se probó en local de punta a punta (`resultado=OK`).
+
+TODO: falta probar el job en el servidor, con Python 3.10. Falta también la revisión del equipo.
+
+---

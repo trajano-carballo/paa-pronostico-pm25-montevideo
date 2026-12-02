@@ -1,0 +1,30 @@
+=================================
+ Trabajo CPU enviado por Slurm
+ Grupo: grp01
+ Host: lidia
+ Job ID: 121
+ Script: train_modelo_base_pm25.py
+ Workspace: /srv/data-platform/grp01/workspace
+ Outputs: /data/models/grp01
+ Imagen: /opt/apptainer-images/tensorflow_ngc_24.04_tf2_py3_mlcv.sif
+ Partición: cpu
+ CPUs asignadas: 4
+ Memoria solicitada: 12G
+ Tiempo máximo: 04:00:00
+ Inicio: dom 20 sep 2026 16:51:02 -03
+=================================
+Límites de paralelismo CPU:
+OMP_NUM_THREADS=1
+OPENBLAS_NUM_THREADS=1
+MKL_NUM_THREADS=1
+NUMEXPR_NUM_THREADS=1
+LOKY_MAX_CPU_COUNT=4
+=================================
+CPU affinity dentro del batch antes de srun:
+pid 883415's current affinity list: 0,1,12,13
+cpu-bind=MASK - lidia, task  0  0 [883434]: mask 0x3003 set
+=================================
+ Trabajo CPU finalizado
+ Fin: dom 20 sep 2026 16:51:03 -03
+ Resultados en: /data/models/grp01
+=================================

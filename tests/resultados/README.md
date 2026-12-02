@@ -1,21 +1,48 @@
 # Registro de pruebas del pipeline de inferencia
 
-Pruebas de `src/pm25/` (guía, apartado 4.5). Se corren desde la raíz del repo:
+Pruebas del pipeline de inferencia (guía, apartado 4.5). Se corren desde la raíz del repo:
 
 ```powershell
 # Usuario Estándar
 .venv\Scripts\python -m pytest -v
 ```
 
+Son dos grupos:
+
+- **Las 12 pruebas originales** del módulo «Pronóstico PM2,5» ([`tests/test_prototipo.py`](../test_prototipo.py)). Son **las 12 pruebas que cita el informe**. Se escribieron para el módulo desplegado en el servidor de UTEC (archivo del 24/10/2026) y prueban `app/pronostico/inferencia.py`. Son 11 funciones; `test_flujo_completo` corre una vez por estación.
+- **37 pruebas agregadas en la entrega final** para `src/pm25/` (`test_artefactos.py`, `test_entrada.py` y `test_pronostico.py`).
+
 | Ejecución | Entorno | Commit | Resultado | Archivos |
 |---|---|---|---|---|
-| 2026-12-02 15:57 | Windows 11 local, Python 3.13.7, skforecast 0.24.0, scikit-learn 1.6.1, xgboost 3.4.1 | `8a12cb9` | 35 de 35 pasan | [`pytest_20261202.txt`](pytest_20261202.txt), [`junit_20261202.xml`](junit_20261202.xml) |
-| TODO | Servidor UTEC (job `scripts/servidor/verificacion_final.sbatch`) | TODO | TODO | `experiments/servidor/<fecha_hora>/` |
+| 2026-12-02 15:57 | Windows 11 local, Python 3.13.7, skforecast 0.24.0, scikit-learn 1.6.1, xgboost 3.4.1 | `8a12cb9` | 35 de 35 pasan (solo `src/pm25`) | [`pytest_20261202.txt`](pytest_20261202.txt), [`junit_20261202.xml`](junit_20261202.xml) |
+| 2026-12-02 18:02 | Ídem, xgboost 3.4.1; modelo del servidor | `c289a09` (fuente única) | **49 de 49 pasan** (12 originales + 37) | [`pytest_20261202_xgb341.txt`](pytest_20261202_xgb341.txt), [`junit_20261202_xgb341.xml`](junit_20261202_xgb341.xml) |
+| 2026-12-02 18:02 | Ídem, con **xgboost-cpu 3.2.0** (la versión del servidor) | `c289a09` (fuente única) | **49 de 49 pasan** | [`pytest_20261202_xgb320.txt`](pytest_20261202_xgb320.txt), [`junit_20261202_xgb320.xml`](junit_20261202_xgb320.xml) |
+| TODO | Servidor UTEC (job `verificacion_final_pm25.py`) | TODO | TODO | `experiments/servidor/<fecha_hora>/` |
 
-> **TODO:** faltan los 12 tests originales del módulo «Pronóstico PM2,5» del dashboard. Llegan con el
-> código del módulo. Cuando lleguen, se suman sin repetir los casos que ya están acá.
+**Avisos esperados con xgboost 3.2.0:** el pipeline avisa que la versión difiere de la del
+entrenamiento (3.4.1), y XGBoost avisa que el modelo se serializó con otra versión. Las
+predicciones son idénticas: `scripts/verificar_resultados.py` da la misma diferencia máxima con las
+predicciones guardadas (1,4e-14) con las dos versiones.
 
-## Qué verifica cada prueba
+## Las 12 pruebas originales (`tests/test_prototipo.py`)
+
+| Prueba | Qué verifica | Resultado | Error detectado | Corrección |
+|---|---|---|---|---|
+| `test_modelo_carga_y_coincide_con_config` | El modelo carga, está ajustado y coincide con la configuración (ventana de 168 h y exógenas) | Pasa | — | — |
+| `test_modelo_inexistente_falla` | Ruta de modelo inexistente: `EntradaInvalida` | Pasa | — | — |
+| `test_esquema_pm25_invalido` | CSV de PM2.5 sin columnas obligatorias | Pasa | — | — |
+| `test_esquema_meteo_invalido` | CSV meteorológico sin columnas obligatorias | Pasa | — | — |
+| `test_series_horarias_regulares` | Series con índice horario único y frecuencia `h` | Pasa | — | — |
+| `test_origen_fuera_de_prueba` | Origen en el período de desarrollo (2025) | Pasa | — | — |
+| `test_origen_con_ventana_incompleta` | Museo Romántico el 03/01/2026: sin 168 h de historia | Pasa | — | — |
+| `test_flujo_completo` (2 estaciones) | Flujo completo en el primer, el del medio y el último origen válido: columnas, 24 filas, índice horario, rango y resumen frente al umbral de 25 µg/m³ | Pasa | — | — |
+| `test_reproducible` | Dos pronósticos iguales dan lo mismo | Pasa | — | — |
+| `test_sklearn_distinto_falla` | Con otra versión de scikit-learn, el modelo no se usa | Pasa | En el servidor existía antes `test_versiones_distintas_fallan`, que exigía que **todas** las versiones coincidieran, y **falló**: el servidor tiene xgboost-cpu 3.2.0 y el modelo se entrenó con 3.4.1. Fuente: una entrada vieja del caché de pytest del servidor. | Se separó en dos pruebas: scikit-learn y skforecast siguen siendo obligatorias (esta prueba) y xgboost solo avisa (la siguiente). Después se comprobó que con xgboost 3.2.0 las predicciones son idénticas. |
+| `test_xgboost_distinto_solo_avisa` | Con otra versión de xgboost, solo se avisa | Pasa | Ídem | Ídem |
+
+Al pasar al repo solo cambió la ruta de import, de `proyecto-bdd/` a `app/`.
+
+## Las pruebas agregadas en la entrega final
 
 | Prueba | Qué verifica | Resultado | Error detectado | Corrección |
 |---|---|---|---|---|
@@ -24,6 +51,8 @@ Pruebas de `src/pm25/` (guía, apartado 4.5). Se corren desde la raíz del repo:
 | `test_artefactos::test_hashes_de_metadata_coinciden` | SHA-256 del modelo, la configuración, los CSV de entrada y los resultados = `models/metadata.json` | Pasa | Durante el desarrollo, en Windows los CSV y JSON se convertían a CRLF al hacer checkout y el hash no coincidía con el de Linux | `.gitattributes`: datos y JSON sin conversión de fin de línea |
 | `test_artefactos::test_metadata_respeta_modelo_final_info` | `metadata.json` incluye sin cambios `modelo_final_info.json` | Pasa | — | — |
 | `test_artefactos::test_modelo_cargado_coincide_con_la_configuracion` | El joblib es un `ForecasterRecursive` con `XGBRegressor` ajustado, con los rezagos, la ventana (168), las exógenas y los hiperparámetros de la configuración | Pasa | Durante el desarrollo, la carga en Windows fallaba con `XGBoostError: input stream corrupted`. Causa: XGBoost guarda el estado de su generador aleatorio en un formato que depende de la plataforma, y el modelo se guardó en Linux (Colab). | `src/pm25/modelo.py` adapta ese campo en memoria solo si la carga normal falla. No cambia el archivo ni las predicciones, como verifican las pruebas integrales. |
+| `test_artefactos::test_src_sklearn_distinto_falla` | `src/pm25` aplica el mismo control de versiones que el módulo desplegado: otra versión de scikit-learn no se acepta | Pasa | — | — |
+| `test_artefactos::test_src_xgboost_distinto_solo_avisa` | Con otra versión de xgboost, `src/pm25` solo avisa (servidor: 3.2.0) | Pasa | — | — |
 | `test_artefactos::test_modelo_inexistente_falla` | Ruta de modelo inexistente: error claro | Pasa | — | — |
 | `test_artefactos::test_modelo_con_hash_distinto_falla` | Si el SHA-256 no coincide con `metadata.json`, el modelo no se carga | Pasa | — | — |
 | `test_entrada::test_entrada_valida_tiene_el_esquema_esperado` | Ventana de 168 h que termina en el origen; exógenas `hora` + 6 meteorológicas para las 24 h siguientes | Pasa | — | — |

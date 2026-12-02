@@ -1,0 +1,66 @@
+#!/bin/bash
+set -e
+
+if [ -z "$1" ]; then
+  echo "Uso: ./submit_gpu script.py"
+  echo "Ejemplo: ./submit_gpu train_keras_test.py"
+  exit 1
+fi
+
+SCRIPT_NAME="$1"
+TRAIN_DIR="/app/train"
+REQUESTS_DIR="${TRAIN_DIR}/requests"
+GROUP_FILE="/app/.group_id"
+
+if [ ! -f "$GROUP_FILE" ]; then
+  echo "Error: no se encontró el archivo ${GROUP_FILE}"
+  echo "No se puede identificar el grupo."
+  exit 1
+fi
+
+GROUP_ID="$(cat "$GROUP_FILE" | tr -d '[:space:]')"
+
+if [[ ! "$GROUP_ID" =~ ^grp[0-9]{2}$ ]]; then
+  echo "Error: grupo inválido en ${GROUP_FILE}: ${GROUP_ID}"
+  exit 1
+fi
+
+if [[ "$SCRIPT_NAME" == *"/"* ]]; then
+  echo "Error: indicar solo el nombre del archivo, no una ruta."
+  echo "Ejemplo correcto: ./submit_gpu train_modelo.py"
+  exit 1
+fi
+
+if [[ "$SCRIPT_NAME" == *".."* ]]; then
+  echo "Error: el nombre del script no puede contener '..'"
+  exit 1
+fi
+
+if [[ ! "$SCRIPT_NAME" =~ ^[A-Za-z0-9_.-]+\.py$ ]]; then
+  echo "Error: nombre de script inválido."
+  echo "Usar solo letras, números, guion, guion bajo o punto. Debe terminar en .py"
+  exit 1
+fi
+
+if [ ! -f "${TRAIN_DIR}/${SCRIPT_NAME}" ]; then
+  echo "Error: no existe el script:"
+  echo "${TRAIN_DIR}/${SCRIPT_NAME}"
+  exit 1
+fi
+
+mkdir -p "$REQUESTS_DIR"
+
+TIMESTAMP="$(TZ=America/Montevideo date +"%Y%m%d_%H%M%S")"
+REQUEST_FILE="${REQUESTS_DIR}/${GROUP_ID}_${SCRIPT_NAME%.py}_${TIMESTAMP}.submit"
+
+cat > "$REQUEST_FILE" <<EOF
+GROUP_ID=${GROUP_ID}
+SCRIPT_NAME=${SCRIPT_NAME}
+REQUESTED_AT=${TIMESTAMP}
+EOF
+
+echo "Solicitud creada correctamente:"
+echo "$REQUEST_FILE"
+echo ""
+echo "El entrenamiento será tomado por el sistema y enviado a la cola GPU."
+echo "Los resultados y logs quedarán disponibles en train/outputs/logs."
