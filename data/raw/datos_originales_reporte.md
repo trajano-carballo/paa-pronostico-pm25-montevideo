@@ -2,6 +2,11 @@
 
 Generado por `scripts/exportar_datos_originales.py` (solo lectura sobre el warehouse).
 
+> **Nota (entrega final):** `scripts/exportar_datos_originales.py` y `etl/download.py` pertenecen
+> al repo del Proyecto de Ingeniería de Datos (PID), no a este repo.
+> TODO: enlace al repo del PID: `<URL_REPO_PID>`, y copia de los dos scripts.
+> Los CSV que describe este reporte ya están en `data/raw/` y no hace falta el PID para usarlos.
+
 Dos conjuntos, sin agregar, sin imputar y sin grilla completa. Los registros con valor faltante **se conservan**: la columna de valor va vacia y el flag `indicador_valor_faltante` queda en `true`.
 
 ## Alcance

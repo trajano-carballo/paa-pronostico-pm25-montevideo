@@ -1,0 +1,33 @@
+# Datos
+
+| Carpeta | Archivo | Contenido | Filas | Lo genera |
+|---|---|---|---|---|
+| `raw/` | `pm25_original.csv.gz` | PM2.5 por minuto de Curva de Maroñas (2024-01-01 a 2026-05-25) y Museo Romántico (2026-01-01 a 2026-05-25), sin procesar | 1.314.267 | Export del warehouse del PID (ver abajo) |
+| `raw/` | `meteorologia_original.csv` | METAR horario de SUMU (Aeropuerto de Carrasco), sin procesar | 20.977 | Export del warehouse del PID |
+| `raw/` | `datos_originales_reporte.md` | Reporte de la extracción: rangos, columnas, faltantes y criterios | — | Export del warehouse del PID |
+| `processed/` | `pm25_horario_preprocesado.csv` | Serie horaria con top-coding, horas válidas e interpolación de huecos de hasta 3 h | 24.504 | `notebooks/01_preprocesamiento.ipynb` |
+| `processed/` | `meteorologia_horaria_preprocesada.csv` | 6 variables meteorológicas horarias, limpias e interpoladas | 21.024 | `notebooks/05_preprocesamiento_exogenas.ipynb` |
+
+Los SHA-256 de todos estos archivos están en [`../models/metadata.json`](../models/metadata.json).
+El preprocesamiento se explica en [`../documentacion/preprocesamiento.md`](../documentacion/preprocesamiento.md).
+
+## Fuentes
+
+- **PM2.5:** Intendencia de Montevideo, red de monitoreo de calidad del aire. Catálogo de datos
+  abiertos: <https://ckan.montevideo.gub.uy/organization/calidad-del-aire>.
+- **Meteorología:** reportes METAR de la estación SUMU, descargados del Iowa Environmental Mesonet
+  (Iowa State University): <https://mesonet.agron.iastate.edu/request/download.phtml>.
+
+Los dos conjuntos se cargaron en el warehouse del Proyecto de Ingeniería de Datos (PID) con su ETL
+y se exportaron a `raw/` sin modificar. Los scripts de descarga y exportación
+(`etl/download.py` y `scripts/exportar_datos_originales.py`) son del repo del PID.
+TODO: enlace al repo del PID y copia de esos dos scripts.
+
+**Licencia:** TODO: confirmar la licencia de cada fuente (catálogo de datos abiertos de la
+Intendencia e Iowa Environmental Mesonet) y citarla acá.
+
+## Cómo obtenerlos
+
+Ya están versionados en este repo: al clonarlo quedan disponibles. No hace falta el warehouse
+del PID para reproducir los notebooks ni la evaluación. Para regenerar `processed/` desde `raw/`,
+ejecutá los notebooks 01 y 05.
