@@ -248,3 +248,60 @@ revisar por el equipo antes del merge a `main`.
 
 ---
 
+
+### 2026-12-02 — Segunda tanda: prototipo, modelo del servidor y evidencias (Claude Code)
+
+- **Herramienta y modelo:** Claude Code (Anthropic), modelo Claude Opus 5.5 (`claude-opus-5-5`), extensión de VS Code.
+- **Quién la usó:** César Carballo.
+- **Datos compartidos:** el repositorio y `_entrantes/segunda_tanda/`, con el módulo del
+  prototipo, el modelo del servidor, los logs Slurm del grupo y `download.py` del PID. No se
+  compartieron credenciales: `dashboard/app.py` del PID se usó solo como referencia y no se copió.
+
+**Prompts (literales):** primero, dos mensajes cortos entre tandas. Después, el documento de la segunda tanda.
+
+<details>
+<summary>Mensajes entre tandas</summary>
+
+```text
+Sacá de CONTRIBUCIONES.md la línea "(Las filas de Gael y Bruno las agregan ellos desde su cuenta.)" para que el archivo termine en la fila de César con un salto de línea. Commit y push directo a main ahora, antes de que Gael y Bruno hagan su commit.
+```
+
+TODO: el mensaje anterior, que aprobó el merge y pidió el texto de `CONTRIBUCIONES.md` y la fecha
+de entrenamiento, está en el historial de la sesión. Copiarlo acá si se quiere el texto íntegro.
+
+</details>
+
+<details>
+<summary>prompt_segunda_tanda.md (resumen de su contenido)</summary>
+
+Pide trabajar en una rama nueva desde `main` actualizado, y siete tareas:
+1. verificar el modelo del servidor y, si coincide, reemplazar el de `models/`;
+2. copiar el módulo del prototipo a `app/`, adaptando solo las rutas, y crear un `app/app.py` mínimo;
+3. agregar las 12 pruebas originales y registrar el error de `test_versiones_distintas_fallan`;
+4. hacer que funcione con xgboost-cpu 3.2.0;
+5. copiar las evidencias del servidor y escribir el job nuevo con `submit_cpu`;
+6. documentar el prototipo desplegado;
+7. agregar el enlace al PID y `download.py`.
+
+TODO: pegar el texto literal de `prompt_segunda_tanda.md`. Acá queda resumido para no alargar el registro.
+
+</details>
+
+**Respuesta (resumen fiel):** la herramienta hizo esto en la rama `segunda-tanda`:
+- **Modelo del servidor:** verificó que da las mismas métricas, casos comunes y predicciones. Comprobó que su booster de XGBoost es idéntico byte a byte al reentrenado el 2026-12-02 (solo cambian fechas y la versión de Python en los metadatos de skforecast). Lo puso en `models/`.
+- **Prototipo y pruebas:** copió el módulo a `app/` y las 12 pruebas a `tests/test_prototipo.py`, con dos adaptaciones: rutas y carga en Windows.
+- **Versiones:** agregó a `src/pm25` el mismo control de versiones que el módulo, y comprobó con xgboost-cpu 3.2.0 que todo coincide.
+- **Servidor:** copió las evidencias de los jobs 15, 121, 122 y 134 y escribió `verificacion_final_pm25.py` para `submit_cpu`.
+- **Documentación:** documentó el despliegue y el PID.
+
+**Uso dado:** los archivos quedaron en la rama `segunda-tanda`, a revisar por el equipo antes del merge.
+
+**Cómo se verificó:**
+- 49 de 49 pruebas pasan, con xgboost 3.4.1 y con xgboost-cpu 3.2.0;
+- `verificar_resultados.py` coincide con el informe usando el modelo del servidor;
+- `streamlit run app/app.py` levanta, y AppTest responde con una fecha de cada estación;
+- el job del servidor se probó en local de punta a punta (`resultado=OK`).
+
+TODO: falta probar el job en el servidor, con Python 3.10. Falta también la revisión del equipo.
+
+---
