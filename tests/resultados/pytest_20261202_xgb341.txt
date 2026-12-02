@@ -1,0 +1,67 @@
+# Ejecución: 2026-12-02 17:17:43 -0300 | commit b0ec3cd | Python 3.13.7 | xgboost 3.4.1 | Windows 11 (local)
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
+rootdir: <repo>
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 49 items
+
+tests/test_artefactos.py::test_configuracion_congelada PASSED            [  2%]
+tests/test_artefactos.py::test_configuracion_incompleta_falla PASSED     [  4%]
+tests/test_artefactos.py::test_hashes_de_metadata_coinciden PASSED       [  6%]
+tests/test_artefactos.py::test_metadata_respeta_modelo_final_info PASSED [  8%]
+tests/test_artefactos.py::test_modelo_cargado_coincide_con_la_configuracion PASSED [ 10%]
+tests/test_artefactos.py::test_src_sklearn_distinto_falla PASSED         [ 12%]
+tests/test_artefactos.py::test_src_xgboost_distinto_solo_avisa PASSED    [ 14%]
+tests/test_artefactos.py::test_modelo_inexistente_falla PASSED           [ 16%]
+tests/test_artefactos.py::test_modelo_con_hash_distinto_falla PASSED     [ 18%]
+tests/test_entrada.py::test_entrada_valida_tiene_el_esquema_esperado PASSED [ 20%]
+tests/test_entrada.py::test_estacion_desconocida PASSED                  [ 22%]
+tests/test_entrada.py::test_fecha_fuera_de_rango[2025-06-01 10:00] PASSED [ 24%]
+tests/test_entrada.py::test_fecha_fuera_de_rango[2026-05-25 10:00] PASSED [ 26%]
+tests/test_entrada.py::test_fecha_fuera_de_rango[2027-01-01 00:00] PASSED [ 28%]
+tests/test_entrada.py::test_museo_necesita_168_h_de_historia PASSED      [ 30%]
+tests/test_entrada.py::test_fecha_mal_formada[no es una fecha] PASSED    [ 32%]
+tests/test_entrada.py::test_fecha_mal_formada[2026-02-15 12:30] PASSED   [ 34%]
+tests/test_entrada.py::test_fecha_sin_zona_horaria_se_toma_como_montevideo PASSED [ 36%]
+tests/test_entrada.py::test_nan_en_la_ventana PASSED                     [ 38%]
+tests/test_entrada.py::test_origen_real_con_hueco_en_la_ventana_se_rechaza PASSED [ 40%]
+tests/test_entrada.py::test_ventana_corta PASSED                         [ 42%]
+tests/test_entrada.py::test_ventana_no_consecutiva PASSED                [ 44%]
+tests/test_entrada.py::test_ventana_sin_zona_horaria PASSED              [ 46%]
+tests/test_entrada.py::test_columna_exogena_faltante[hora] PASSED        [ 48%]
+tests/test_entrada.py::test_columna_exogena_faltante[temperatura] PASSED [ 51%]
+tests/test_entrada.py::test_columna_exogena_faltante[viento_u] PASSED    [ 53%]
+tests/test_entrada.py::test_columna_exogena_faltante[visibilidad_km] PASSED [ 55%]
+tests/test_entrada.py::test_nan_en_exogenas PASSED                       [ 57%]
+tests/test_entrada.py::test_exogenas_con_horizonte_incompleto PASSED     [ 59%]
+tests/test_entrada.py::test_hora_del_dia_inconsistente PASSED            [ 61%]
+tests/test_entrada.py::test_csv_sin_columnas_obligatorias PASSED         [ 63%]
+tests/test_pronostico.py::test_origenes_disponibles_como_en_el_informe PASSED [ 65%]
+tests/test_pronostico.py::test_formato_tipo_y_rango_de_la_salida[Curva de Maro\xf1as] PASSED [ 67%]
+tests/test_pronostico.py::test_formato_tipo_y_rango_de_la_salida[Museo Rom\xe1ntico] PASSED [ 69%]
+tests/test_pronostico.py::test_integral_reproduce_la_evaluacion_final[Curva de Maro\xf1as] PASSED [ 71%]
+tests/test_pronostico.py::test_integral_reproduce_la_evaluacion_final[Museo Rom\xe1ntico] PASSED [ 73%]
+tests/test_pronostico.py::test_pronostico_es_determinista PASSED         [ 75%]
+tests/test_prototipo.py::test_modelo_carga_y_coincide_con_config PASSED  [ 77%]
+tests/test_prototipo.py::test_modelo_inexistente_falla PASSED            [ 79%]
+tests/test_prototipo.py::test_esquema_pm25_invalido PASSED               [ 81%]
+tests/test_prototipo.py::test_esquema_meteo_invalido PASSED              [ 83%]
+tests/test_prototipo.py::test_series_horarias_regulares PASSED           [ 85%]
+tests/test_prototipo.py::test_origen_fuera_de_prueba PASSED              [ 87%]
+tests/test_prototipo.py::test_origen_con_ventana_incompleta PASSED       [ 89%]
+tests/test_prototipo.py::test_flujo_completo[Curva de Maro\xf1as] PASSED [ 91%]
+tests/test_prototipo.py::test_flujo_completo[Museo Rom\xe1ntico] PASSED  [ 93%]
+tests/test_prototipo.py::test_reproducible PASSED                        [ 95%]
+tests/test_prototipo.py::test_sklearn_distinto_falla PASSED              [ 97%]
+tests/test_prototipo.py::test_xgboost_distinto_solo_avisa PASSED         [100%]
+
+============================== warnings summary ===============================
+tests/test_prototipo.py::test_modelo_carga_y_coincide_con_config
+  <repo>\app\pronostico\inferencia.py:78: RuntimeWarning: Modelo serializado en otra plataforma: se adapta rng_state de XGBoost al cargarlo (no afecta las predicciones).
+    f = cargar_joblib(ruta)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <repo>\tests\resultados\junit_20261202_xgb341.xml -
+======================= 49 passed, 1 warning in 15.26s ========================
