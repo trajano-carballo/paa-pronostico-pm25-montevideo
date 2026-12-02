@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "tolerancia": 0.01,
+  "estaciones": {
+    "Curva de Maroñas": {
+      "metricas": [
+        {
+          "modelo": "XGB + meteo (final)",
+          "métrica": "MAE",
+          "calculado": 6.8438,
+          "informe": 6.84,
+          "diferencia": 0.0038,
+          "resultado": "OK"
+        },
+        {
+          "modelo": "XGB + meteo (final)",
+          "métrica": "RMSE",
+          "calculado": 13.7217,
+          "informe": 13.72,
+          "diferencia": 0.0017,
+          "resultado": "OK"
+        },
+        {
+          "modelo": "Lineal + hora",
+          "métrica": "MAE",
+          "calculado": 8.2887,
+          "informe": 8.29,
+          "diferencia": -0.0013,
+          "resultado": "OK"
+        },
+        {
+          "modelo": "Lineal + hora",
+          "métrica": "RMSE",
+          "calculado": 15.7686,
+          "informe": 15.77,
+          "diferencia": -0.0014,
+          "resultado": "OK"
+        },
+        {
+          "modelo": "Persistencia estacional",
+          "métrica": "MAE",
+          "calculado": 9.3125,
+          "informe": 9.31,
+          "diferencia": 0.0025,
+          "resultado": "OK"
+        },
+        {
+          "modelo": "Persistencia estacional",
+          "métrica": "RMSE",
+          "calculado": 20.342,
+          "informe": 20.34,
+          "diferencia": 0.002,
+          "resultado": "OK"
+        }
+      ],
+      "casos": 78840,
+      "casos_esperados": 78840,
+      "origenes": 3289,
+      "segundos_pronostico": 33.5,
+      "max_dif_xgb_vs_guardado": 1.4210854715202004e-14,
+      "casos_comunes_guardados": 78840,
+      "mismos_casos_que_guardados": true
+    },
+    "Museo Romántico": {
+      "metricas": [
+        {
+          "modelo": "XGB + meteo (final)",
+          "métrica": "MAE",
+          "calculado": 5.6603,
+          "informe": 5.66,
+          "diferencia": 0.0003,
+          "resultado": "OK"
+        },
+        {
+          "modelo": "XGB + meteo (final)",
+          "métrica": "RMSE",
+          "calculado": 10.4925,
+          "informe": 10.49,
+          "diferencia": 0.0025,
+          "resultado": "OK"
+        },
+        {
+          "modelo": "Lineal + hora",
+          "métrica": "MAE",
+          "calculado": 6.5583,
+          "informe": 6.56,
+          "diferencia": -0.0017,
+          "resultado": "OK"
+        },
+        {
+          "modelo": "Lineal + hora",
+          "métrica": "RMSE",
+          "calculado": 12.2532,
+          "informe": 12.25,
+          "diferencia": 0.0032,
+          "resultado": "OK"
+        },
+        {
+          "modelo": "Persistencia estacional",
+          "métrica": "MAE",
+          "calculado": 6.3546,
+          "informe": 6.35,
+          "diferencia": 0.0046,
+          "resultado": "OK"
+        },
+        {
+          "modelo": "Persistencia estacional",
+          "métrica": "RMSE",
+          "calculado": 15.9829,
+          "informe": 15.98,
+          "diferencia": 0.0029,
+          "resultado": "OK"
+        }
+      ],
+      "casos": 74094,
+      "casos_esperados": 74094,
+      "origenes": 3111,
+      "segundos_pronostico": 30.7,
+      "max_dif_xgb_vs_guardado": 1.4210854715202004e-14,
+      "casos_comunes_guardados": 74094,
+      "mismos_casos_que_guardados": true
+    }
+  }
+}

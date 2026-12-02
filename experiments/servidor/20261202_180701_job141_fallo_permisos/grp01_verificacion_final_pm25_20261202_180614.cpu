@@ -1,0 +1,4 @@
+GROUP_ID=grp01
+SCRIPT_NAME=verificacion_final_pm25.py
+REQUESTED_AT=20261202_180614
+ACTION=submit_cpu
