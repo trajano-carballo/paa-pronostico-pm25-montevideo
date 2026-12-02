@@ -7,3 +7,5 @@
 *.docx    binary
 *.png     binary
 *.json    -text
+*.sh      text eol=lf
+*.sbatch  text eol=lf
