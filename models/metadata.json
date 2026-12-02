@@ -1,7 +1,8 @@
 {
   "descripcion": "Modelo final de pronóstico horario de PM2.5 (t+1 a t+24), entrenado una sola vez con Curva de Maroñas 2024-2025 y evaluado sin reentrenar en enero-mayo de 2026.",
   "fecha_registro": "2026-12-02",
-  "fecha_entrenamiento": "TODO: no quedó registrada en modelo_final_info.json. El modelo se generó con el notebook 07 en Google Colab y se descargó el 2026-12-02.",
+  "fecha_entrenamiento": "2026-12-02",
+  "lugar_entrenamiento": "Google Colab (notebook 07)",
   "origen": "notebooks/07_evaluacion_final.ipynb (sección 5: ajuste; sección 10: guardado)",
   "entorno_entrenamiento": "Google Colab (Linux)",
   "commit_artefactos": "0ee0e73e1851df9effa31b26c647e4f484323024",
