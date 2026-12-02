@@ -1,0 +1,8 @@
+# Datos y artefactos: sin conversión de fin de línea, para que los SHA-256
+# coincidan en Windows y en Linux (servidor).
+*.csv     -text
+*.gz      binary
+*.joblib  binary
+*.pdf     binary
+*.docx    binary
+*.png     binary
