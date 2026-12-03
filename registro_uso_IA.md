@@ -439,9 +439,14 @@ TODO: falta probar el job en el servidor, con Python 3.10. Falta también la rev
 
 ---
 
-## ChatGPT y Gemini
+## Gemini
 
-> **TODO:** Entradas a completar por quienes usaron estas herramientas (para qué, prompt, respuesta resumida, decisión del equipo y verificación).
+### G1 — ago–nov 2026 — Gemini (Google)
 
-- **ChatGPT** (OpenAI, GPT-5.6 Sol). En el informe, la fila de uso dice "Completar aquí para qué usó cada IA generativa".
-- **Gemini** (Google, Gemini Notebook). Uso declarado en el informe: ayuda con la redacción y la organización de párrafos.
+**Para qué se usó:** Búsqueda de fuentes de información para justificar afirmaciones del informe (por ejemplo, documentos de la OMS sobre el PM2,5 y sus efectos en la salud)
+
+**Prompt (extracto o resumen):** Pedidos de fuentes oficiales y artículos sobre los efectos del material particulado y los valores guía de la OMS
+
+**Respuesta (resumen):** Devolvió enlaces y resúmenes de documentos
+
+**Decisión del equipo y verificación:** El equipo leyó cada fuente original y citó solo el documento primario (por ejemplo, OMS, 2021).
