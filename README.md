@@ -66,7 +66,7 @@ documentacion/            informe, preprocesamiento, trabajos relacionados, inst
 
 - **PM2.5:** Intendencia de Montevideo, red de monitoreo de calidad del aire (datos abiertos).
 - **Meteorología:** METAR de SUMU, del Iowa Environmental Mesonet.
-- **Licencia de los datos:** TODO, ver [`data/README.md`](data/README.md).
+- **Licencia de los datos:** los de PM2.5 tienen Licencia de Datos Abiertos del Gobierno de Uruguay (DAG); la meteorología se cita al Iowa Environmental Mesonet. Ver [`data/README.md`](data/README.md).
 - Los datos ya están en el repo: al clonarlo quedan disponibles.
 - Fuentes, archivos y SHA-256: [`data/README.md`](data/README.md) y [`models/metadata.json`](models/metadata.json).
 - Criterio de preprocesamiento: [`documentacion/preprocesamiento.md`](documentacion/preprocesamiento.md).

@@ -24,6 +24,10 @@ Las decisiones metodológicas del proyecto —formulación del problema, selecci
 
 ## Registro de usos
 
+**Sobre las entradas C1 a C11 (Claude en claude.ai):**
+
+> Reconstruidas a partir de las conversaciones guardadas en el proyecto de Claude del equipo. La fecha es la de la última actividad de cada conversación (aproximada). Los prompts son extractos textuales o paráfrasis fieles; las respuestas se resumen. En todos los casos, las decisiones finales las tomó el equipo, con las indicaciones del tutor y la información de la Intendencia como base.
+
 ### 2026-08-17 — Diagnóstico de cobertura de estaciones
 
 **Prompt:**
@@ -50,32 +54,135 @@ Las decisiones metodológicas del proyecto —formulación del problema, selecci
 
 ---
 
-## Usos pendientes de registrar
+### C1 — 17–20/08/2026 — Claude (claude.ai)
 
-Cada entrada tiene que llevar: fecha, herramienta y modelo, **prompt literal**, respuesta
-(resumen fiel o extracto), uso dado y cómo se verificó. Se completan con los exports de los
-chats. No se reconstruyen de memoria.
+**Para qué se usó:** Exploración de fuentes de datos y redacción de la propuesta (Entregable 1)
 
-### TODO — ChatGPT (OpenAI, GPT-5.6 Sol)
+**Prompt (extracto o resumen):** Consultas sobre las fuentes disponibles (contaminantes, METAR de SUMU, normativa) y sobre si usar la dirección del viento medida en Carrasco: «no me conviene usar pq es tomado del aeropuerto de carrasco y las estaciones de contaminantes quedan en otros lados»
 
-- **Falta:** export de los chats y, en el informe, qué se hizo con esta herramienta.
-- **Quién lo aporta:** el integrante que la usó.
+**Respuesta (resumen):** Explicó por qué la dirección del viento suele conservarse a escala urbana y cómo descomponerla en componentes u/v; resumió el Decreto 135/021
 
-### TODO — Gemini (Google, Gemini Notebook)
+**Decisión del equipo y verificación:** El equipo decidió no definir la variable solo por el argumento, sino verificarla con los datos. Descartó NO2 por su cobertura y O3 como exógena, porque sus valores futuros no están disponibles al pronosticar. Los valores normativos se verificaron en el decreto.
 
-- **Uso declarado en el informe:** ayuda con la redacción y la organización de párrafos.
-- **Falta:** export de los chats con los prompts reales.
-- **Quién lo aporta:** el integrante que la usó.
+---
 
-### TODO — Claude (Anthropic, Claude Opus 5.5 y Claude Sonnet 5.5), chats previos a la entrega final
+### C2 — 28/08/2026 — Claude
 
-Usos declarados en el informe, todavía sin entrada propia:
-- revisión de código y de cálculos;
-- desarrollo de la prueba de sensibilidad (notebook 08);
-- desarrollo del módulo de pronóstico del dashboard y de sus pruebas;
-- revisión y sugerencias de redacción del informe (capítulos 3 a 6).
+**Para qué se usó:** Apoyo teórico para el marco conceptual (series temporales, variables exógenas, fuga temporal)
 
-**Falta:** export de esos chats. **Quién lo aporta:** César Carballo.
+**Prompt (extracto o resumen):** Pedido de estructura y redacción de la introducción y el marco conceptual
+
+**Respuesta (resumen):** Propuso grupos de variables exógenas, reglas para evitar la fuga temporal y configuraciones experimentales incrementales
+
+**Decisión del equipo y verificación:** El equipo tomó la idea de comparar configuraciones incrementales (solo historia, después meteorología). Redactó el marco con sus palabras y contrastó cada afirmación con los artículos citados.
+
+---
+
+### C3 — 17/09/2026 — Claude
+
+**Para qué se usó:** Orden de las etapas de preprocesamiento y código del notebook de preprocesamiento
+
+**Prompt (extracto o resumen):** Consultas sobre el orden de outliers, imputación y agregación; ante la propuesta de consultar a la Intendencia: «no le vamos a dar vuelta con lo de la intendencia, nomas mencionar que usaremos el tratamiento de outliers que hizo rakholia y chau»
+
+**Respuesta (resumen):** Justificó procesar la serie minutal antes de agregarla; aportó código para el filtro de Hampel y el rango válido de 0–500 µg/m³
+
+**Decisión del equipo y verificación:** El equipo adoptó el orden (minutal antes que horario) y en esa etapa eligió el criterio de Rakholia et al. (2022). Más adelante corrigió la atribución: el filtro de Hampel es una adaptación propia, no de Rakholia (ver C4).
+
+---
+
+### C4 — 20/09/2026 — Claude
+
+**Para qué se usó:** Revisión del análisis de outliers y elección de la línea base (Entregable 2)
+
+**Prompt (extracto o resumen):** Revisión del notebook y de su justificación
+
+**Respuesta (resumen):** Sugirió una regresión lineal y la persistencia estacional como líneas base, apoyándose en Rakholia et al. (2022)
+
+**Decisión del equipo y verificación:** El equipo corrigió varias afirmaciones de la IA: el comentario del especialista en calidad del aire se refería a conservar picos explicados por el viento; la humedad salió del criterio porque no se conocía el sensor; la atribución del filtro de Hampel era incorrecta. Limitó el alcance a PM2.5 univariante.
+
+---
+
+### C5 — 21/09/2026 — Claude
+
+**Para qué se usó:** Revisión de la redacción del análisis ACF/PACF del Entregable 2
+
+**Prompt (extracto o resumen):** «y tiene sentido lo redactado? esta es la imagen»
+
+**Respuesta (resumen):** Señaló que el texto simplificaba demasiado el corte de la PACF y la ubicación de los picos de la ACF
+
+**Decisión del equipo y verificación:** El equipo comparó el texto con el gráfico y ajustó la redacción. Fijó los rezagos 1, 2, 3, 24 y 48 para la línea base.
+
+---
+
+### C6 — 01/10/2026 — Claude
+
+**Para qué se usó:** Preparación de preguntas para la Intendencia y reformulación del tratamiento de outliers
+
+**Prompt (extracto o resumen):** Pedido de preguntas para la reunión con el Servicio de Evaluación de la Calidad y Control Ambiental (ECCA) sobre los valores extremos de PM2.5
+
+**Respuesta (resumen):** Redactó las preguntas. Después de la respuesta de la Intendencia, propuso el top-coding en el límite de calibración y adaptó el código del notebook
+
+**Decisión del equipo y verificación:** La decisión se basó en la respuesta de la Intendencia (P. Franco, ECCA): los picos son reales y el sensor no está calibrado por encima de 1000 µg/m³. El equipo verificó el episodio del 20/03/2025 en el informe semanal 12/2025 y controló que la serie resultante coincidiera con la del repositorio (notebook 08).
+
+---
+
+### C7 — 17–20/10/2026 — Claude
+
+**Para qué se usó:** Apoyo de código en los notebooks 02 a 06 (ACF/PACF, benchmark de interpolación, backtesting, preprocesamiento de la meteorología, modelos con exógenas)
+
+**Prompt (extracto o resumen):** Pedidos de código por sección, pegando outputs y gráficos para revisarlos
+
+**Respuesta (resumen):** Aportó código (por ejemplo, la PACF calculada solo con filas completas y la descomposición del viento en componentes u/v) y propuestas de comparación
+
+**Decisión del equipo y verificación:** El equipo ejecutó y revisó cada celda en Colab. Tomó decisiones propias: probar «día del mes» con backtesting en lugar de descartarlo; interpolar hasta 3 h (Karimian et al., 2019); hacer la ablación solo con XGBoost; sacar del notebook la validación con Optuna. Corrigió además la cita de Blazakis et al. (2025), que usan seno y coseno y no componentes u/v.
+
+---
+
+### C8 — 17/10/2026 — Claude
+
+**Para qué se usó:** Sugerencias de redacción para el capítulo de metodología del informe
+
+**Prompt (extracto o resumen):** Pedido de revisión y redacción de las secciones 3.x
+
+**Respuesta (resumen):** Propuso textos para las secciones de rezagos, líneas base y estrategias
+
+**Decisión del equipo y verificación:** El equipo editó los textos y los contrastó con los notebooks y las fuentes.
+
+---
+
+### C9 — 24/10/2026 — Claude
+
+**Para qué se usó:** Criterios de comparación con la literatura y desarrollo del módulo de pronóstico del dashboard
+
+**Prompt (extracto o resumen):** «conviene solamente comparar el modelo final…»; «no inventes mucha cosa, ahora no vamos a cambiar la jugada y descargar datos de pronostico… Ahora toca hacer el dashboard»
+
+**Respuesta (resumen):** Resumió los resultados de Quito, Rakholia, Prishtina y Wang y Du. Propuso la simulación con datos reales; programó el módulo de inferencia, la página de Streamlit y las 12 pruebas
+
+**Decisión del equipo y verificación:** El equipo fijó qué comparar: solo trabajos hasta t+24, valores absolutos frente a Quito, Rakholia y Prishtina, y descarte de Beijing. Rechazó la propuesta de descargar pronósticos meteorológicos históricos. Desplegó el módulo en el servidor y verificó las predicciones contra el notebook 07.
+
+---
+
+### C10 — 25/10/2026 — Claude
+
+**Para qué se usó:** Guía de estudio del equipo para la presentación
+
+**Prompt (extracto o resumen):** Pedido de un resumen corto de todo el proyecto
+
+**Respuesta (resumen):** Generó una guía con el resumen del proyecto y preguntas probables
+
+**Decisión del equipo y verificación:** El equipo la usó para repasar y no la incorporó al informe.
+
+---
+
+### C11 — 02/12/2026 — Claude (claude.ai) y Claude Code
+
+**Para qué se usó:** Revisión de las observaciones del tutor, organización del repositorio para la entrega final y prueba en el servidor
+
+**Prompt (extracto o resumen):** Pedidos para revisar el repositorio, los notebooks y el informe y para preparar la entrega (ver las entradas de Claude Code en este registro)
+
+**Respuesta (resumen):** Detectó inconsistencias de texto y armó la estructura, los tests, la verificación de resultados y el job del servidor
+
+**Decisión del equipo y verificación:** El equipo revisó cada cambio antes del merge. Lanzó el job 142 en el servidor, que confirmó las métricas del informe sin reentrenar el modelo. Las correcciones del informe las hace el equipo.
 
 ---
 
@@ -331,3 +438,10 @@ Las tareas 1 a 7 quedaron resumidas entre corchetes; el resto es literal. TODO: 
 TODO: falta probar el job en el servidor, con Python 3.10. Falta también la revisión del equipo.
 
 ---
+
+## ChatGPT y Gemini
+
+> **TODO:** Entradas a completar por quienes usaron estas herramientas (para qué, prompt, respuesta resumida, decisión del equipo y verificación).
+
+- **ChatGPT** (OpenAI, GPT-5.6 Sol). En el informe, la fila de uso dice "Completar aquí para qué usó cada IA generativa".
+- **Gemini** (Google, Gemini Notebook). Uso declarado en el informe: ayuda con la redacción y la organización de párrafos.

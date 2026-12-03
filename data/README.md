@@ -13,8 +13,9 @@ El preprocesamiento se explica en [`../documentacion/preprocesamiento.md`](../do
 
 ## Fuentes
 
-- **PM2.5:** Intendencia de Montevideo, red de monitoreo de calidad del aire. Catálogo de datos
-  abiertos: <https://ckan.montevideo.gub.uy/organization/calidad-del-aire>.
+- **PM2.5:** «Monitoreo de material particulado (PM 2.5)», Intendencia de Montevideo – ECCA
+  (Catálogo de Datos Abiertos): <https://catalogodatos.gub.uy/dataset/intendencia-montevideo-datos-por-estacion-pm-2-5>.
+  Catálogo de la red de calidad del aire: <https://ckan.montevideo.gub.uy/organization/calidad-del-aire>.
 - **Meteorología:** reportes METAR de la estación SUMU, descargados del Iowa Environmental Mesonet
   (Iowa State University): <https://mesonet.agron.iastate.edu/request/download.phtml>.
 
@@ -24,8 +25,13 @@ y se exportaron a `raw/` sin modificar. Los scripts de descarga y exportación
 Repo del PID: <https://git.utec.edu.uy/santiago.paulo/proyecto-bdd.git>. `etl/download.py` está
 copiado en [`../scripts/pid/`](../scripts/pid/README.md). Los datos de 2026 se cargaron en el warehouse del PID en un entorno local del equipo, y desde ahí se exportaron los archivos de `data/raw/`. El script de exportación (`scripts/exportar_datos_originales.py`) no se conserva en este repo.
 
-**Licencia:** TODO: confirmar la licencia de cada fuente (catálogo de datos abiertos de la
-Intendencia e Iowa Environmental Mesonet) y citarla acá.
+## Licencia y cita
+
+- **PM2.5:** los datos del conjunto «Monitoreo de material particulado (PM 2.5)» (Intendencia de
+  Montevideo – ECCA) tienen **Licencia de Datos Abiertos del Gobierno de Uruguay (DAG)**. Fuente:
+  <https://catalogodatos.gub.uy/dataset/intendencia-montevideo-datos-por-estacion-pm-2-5>.
+- **Meteorología (METAR de SUMU):** Iowa Environmental Mesonet, Iowa State University.
+  <https://mesonet.agron.iastate.edu/request/download.phtml>.
 
 ## Cómo obtenerlos
 
