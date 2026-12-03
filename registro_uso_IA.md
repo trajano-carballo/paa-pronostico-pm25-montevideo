@@ -23,7 +23,7 @@ Las decisiones metodológicas del proyecto —formulación del problema, selecci
 
 ## Registro de usos
 
-**Sobre las entradas C1 a C11 (Claude en claude.ai):**
+**Sobre las entradas C1 a C12 (Claude en claude.ai):**
 
 > Reconstruidas a partir de las conversaciones guardadas en el proyecto de Claude del equipo. La fecha es la de la última actividad de cada conversación (aproximada). Los prompts son extractos textuales o paráfrasis fieles; las respuestas se resumen. En todos los casos, las decisiones finales las tomó el equipo, con las indicaciones del tutor y la información de la Intendencia como base.
 
@@ -161,7 +161,19 @@ Las decisiones metodológicas del proyecto —formulación del problema, selecci
 
 ---
 
-### C10 — 25/10/2026 — Claude
+### C10 — 24/10/2026 — Claude (claude.ai)
+
+**Para qué se usó:** Desarrollo del notebook 08 (prueba de sensibilidad con valores crudos en lugar del top-coding).
+
+**Prompt (extracto o resumen):** Pedido de implementar la prueba de sensibilidad prevista en la metodología, repitiendo el pipeline final y cambiando solo el tratamiento de los valores superiores a 1000 µg/m³.
+
+**Respuesta (resumen):** Programó el notebook 08 con dos controles (la versión con top-coding reproduce la serie del repositorio y las métricas del notebook 07) y una interpretación de los resultados.
+
+**Decisión del equipo y verificación:** La prueba estaba prevista en la metodología del proyecto. El equipo ejecutó el notebook en Colab y confirmó los mismos resultados. Reescribió la interpretación y la conclusión: la poca diferencia se explica porque el recorte afecta solo 11 horas, y el top-coding se mantiene por el límite de calibración del sensor, no por su efecto en el error.
+
+---
+
+### C11 — 25/10/2026 — Claude
 
 **Para qué se usó:** Guía de estudio del equipo para la presentación
 
@@ -173,7 +185,7 @@ Las decisiones metodológicas del proyecto —formulación del problema, selecci
 
 ---
 
-### C11 — 02/12/2026 — Claude (claude.ai) y Claude Code
+### C12 — 02/12/2026 — Claude (claude.ai) y Claude Code
 
 **Para qué se usó:** Revisión de las observaciones del tutor, organización del repositorio para la entrega final y prueba en el servidor
 
@@ -182,18 +194,6 @@ Las decisiones metodológicas del proyecto —formulación del problema, selecci
 **Respuesta (resumen):** Detectó inconsistencias de texto y armó la estructura, los tests, la verificación de resultados y el job del servidor
 
 **Decisión del equipo y verificación:** El equipo revisó cada cambio antes del merge. Lanzó el job 142 en el servidor, que confirmó las métricas del informe sin reentrenar el modelo. Las correcciones del informe las hace el equipo.
-
----
-
-### C12 — 24/10/2026 — Claude (claude.ai)
-
-**Para qué se usó:** Desarrollo del notebook 08 (prueba de sensibilidad con valores crudos en lugar del top-coding).
-
-**Prompt (extracto o resumen):** Pedido de implementar la prueba de sensibilidad prevista en la metodología, repitiendo el pipeline final y cambiando solo el tratamiento de los valores superiores a 1000 µg/m³.
-
-**Respuesta (resumen):** Programó el notebook 08 con dos controles (la versión con top-coding reproduce la serie del repositorio y las métricas del notebook 07) y una interpretación de los resultados.
-
-**Decisión del equipo y verificación:** La prueba estaba prevista en la metodología del proyecto. El equipo ejecutó el notebook en Colab y confirmó los mismos resultados. Reescribió la interpretación y la conclusión: la poca diferencia se explica porque el recorte afecta solo 11 horas, y el top-coding se mantiene por el límite de calibración del sensor, no por su efecto en el error.
 
 ---
 
