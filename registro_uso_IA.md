@@ -12,8 +12,7 @@ Coinciden con la declaración de uso de IA del informe final (`documentacion/inf
 
 | Herramienta | Proveedor | Modelo o versión | Uso declarado en el informe |
 |---|---|---|---|
-| ChatGPT | OpenAI | GPT-5.6 Sol | TODO: en el informe la fila dice "Completar aquí para qué usó cada IA generativa" |
-| Gemini | Google | Gemini Notebook | Ayuda con la redacción y la organización de párrafos |
+| Gemini | Google | Gemini Notebook | Búsqueda de fuentes de información para justificar afirmaciones del informe (por ejemplo, documentos de la OMS) |
 | Claude | Anthropic | Claude Opus 5.5 y Claude Sonnet 5.5 (incluye Claude Code) | Revisión de código y de cálculos; desarrollo de la prueba de sensibilidad, del módulo de pronóstico del dashboard y de sus pruebas; revisión y sugerencias de redacción del informe |
 
 ## Criterio general de uso
@@ -183,6 +182,18 @@ Las decisiones metodológicas del proyecto —formulación del problema, selecci
 **Respuesta (resumen):** Detectó inconsistencias de texto y armó la estructura, los tests, la verificación de resultados y el job del servidor
 
 **Decisión del equipo y verificación:** El equipo revisó cada cambio antes del merge. Lanzó el job 142 en el servidor, que confirmó las métricas del informe sin reentrenar el modelo. Las correcciones del informe las hace el equipo.
+
+---
+
+### C12 — 24/10/2026 — Claude (claude.ai)
+
+**Para qué se usó:** Desarrollo del notebook 08 (prueba de sensibilidad con valores crudos en lugar del top-coding).
+
+**Prompt (extracto o resumen):** Pedido de implementar la prueba de sensibilidad prevista en la metodología, repitiendo el pipeline final y cambiando solo el tratamiento de los valores superiores a 1000 µg/m³.
+
+**Respuesta (resumen):** Programó el notebook 08 con dos controles (la versión con top-coding reproduce la serie del repositorio y las métricas del notebook 07) y una interpretación de los resultados.
+
+**Decisión del equipo y verificación:** La prueba estaba prevista en la metodología del proyecto. El equipo ejecutó el notebook en Colab y confirmó los mismos resultados. Reescribió la interpretación y la conclusión: la poca diferencia se explica porque el recorte afecta solo 11 horas, y el top-coding se mantiene por el límite de calibración del sensor, no por su efecto en el error.
 
 ---
 
@@ -450,3 +461,9 @@ TODO: falta probar el job en el servidor, con Python 3.10. Falta también la rev
 **Respuesta (resumen):** Devolvió enlaces y resúmenes de documentos
 
 **Decisión del equipo y verificación:** El equipo leyó cada fuente original y citó solo el documento primario (por ejemplo, OMS, 2021).
+
+---
+
+## Pendientes
+
+- **TODO:** Actualizar la declaración de IA del informe: sacar la fila de ChatGPT y describir Gemini como búsqueda de fuentes.
