@@ -6,7 +6,7 @@
   "uso": "Es el modelo que usa el prototipo desplegado en el servidor de UTEC (archivo del 23/10/2026 21:08).",
   "origen": "notebooks/07_evaluacion_final.ipynb (sección 5: ajuste; sección 10: guardado)",
   "entorno_entrenamiento": "Google Colab (Linux)",
-  "commit_artefactos": "4a8a4d513f29f4a7dd93f104d541204ac4f71e73",
+  "commit_artefactos": "7d87c51e246b8304f4727b42322c291f8168517c",
   "semilla": 42,
   "versiones": {
     "skforecast": "0.24.0",

@@ -2,6 +2,8 @@
 
 Pruebas del pipeline de inferencia (guía, apartado 4.5). Se corren desde la raíz del repo:
 
+> **Nota:** El 05/12/2026 se reescribió el historial para eliminar datos personales de una versión anterior del informe; por eso los SHA citados en los registros originales del servidor (.out, run_info.txt) corresponden a commits previos a esa reescritura.
+
 ```powershell
 # Usuario Estándar
 .venv\Scripts\python -m pytest -v
@@ -14,10 +16,10 @@ Son dos grupos:
 
 | Ejecución | Entorno | Commit | Resultado | Archivos |
 |---|---|---|---|---|
-| 2026-12-02 15:57 | Windows 11 local, Python 3.13.7, skforecast 0.24.0, scikit-learn 1.6.1, xgboost 3.4.1 | `8a12cb9` | 35 de 35 pasan (solo `src/pm25`) | [`pytest_20261202.txt`](pytest_20261202.txt), [`junit_20261202.xml`](junit_20261202.xml) |
-| 2026-12-02 18:02 | Ídem, xgboost 3.4.1; modelo del servidor | `c289a09` (fuente única) | **49 de 49 pasan** (12 originales + 37) | [`pytest_20261202_xgb341.txt`](pytest_20261202_xgb341.txt), [`junit_20261202_xgb341.xml`](junit_20261202_xgb341.xml) |
-| 2026-12-02 18:02 | Ídem, con **xgboost-cpu 3.2.0** (la versión del servidor) | `c289a09` (fuente única) | **49 de 49 pasan** | [`pytest_20261202_xgb320.txt`](pytest_20261202_xgb320.txt), [`junit_20261202_xgb320.xml`](junit_20261202_xgb320.xml) |
-| 2026-12-02 18:12 | **Servidor UTEC**, job 142 (`verificacion_final_pm25.py`, `submit_cpu`): Python 3.10.12, xgboost-cpu 3.2.0, scikit-learn 1.6.1, skforecast 0.24.0 | `014d3cd` (`main`) | **49 de 49 pasan** (12 originales + 37) | [`pytest.txt`](../../experiments/servidor/20261202_181202/pytest.txt), [`junit.xml`](../../experiments/servidor/20261202_181202/junit.xml) |
+| 2026-12-02 15:57 | Windows 11 local, Python 3.13.7, skforecast 0.24.0, scikit-learn 1.6.1, xgboost 3.4.1 | `709adad` | 35 de 35 pasan (solo `src/pm25`) | [`pytest_20261202.txt`](pytest_20261202.txt), [`junit_20261202.xml`](junit_20261202.xml) |
+| 2026-12-02 18:02 | Ídem, xgboost 3.4.1; modelo del servidor | `2bf4900` (fuente única) | **49 de 49 pasan** (12 originales + 37) | [`pytest_20261202_xgb341.txt`](pytest_20261202_xgb341.txt), [`junit_20261202_xgb341.xml`](junit_20261202_xgb341.xml) |
+| 2026-12-02 18:02 | Ídem, con **xgboost-cpu 3.2.0** (la versión del servidor) | `2bf4900` (fuente única) | **49 de 49 pasan** | [`pytest_20261202_xgb320.txt`](pytest_20261202_xgb320.txt), [`junit_20261202_xgb320.xml`](junit_20261202_xgb320.xml) |
+| 2026-12-02 18:12 | **Servidor UTEC**, job 142 (`verificacion_final_pm25.py`, `submit_cpu`): Python 3.10.12, xgboost-cpu 3.2.0, scikit-learn 1.6.1, skforecast 0.24.0 | `45d80b0` (`main`) | **49 de 49 pasan** (12 originales + 37) | [`pytest.txt`](../../experiments/servidor/20261202_181202/pytest.txt), [`junit.xml`](../../experiments/servidor/20261202_181202/junit.xml) |
 
 **Avisos esperados con xgboost 3.2.0:** el pipeline avisa que la versión difiere de la del
 entrenamiento (3.4.1), y XGBoost avisa que el modelo se serializó con otra versión. Las

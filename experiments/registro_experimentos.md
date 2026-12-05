@@ -3,6 +3,8 @@
 Una fila por experimento relevante. Todas las cifras salen de los outputs guardados en los
 notebooks o de los archivos de `experiments/servidor/` y `results/`.
 
+> **Nota:** El 05/12/2026 se reescribió el historial para eliminar datos personales de una versión anterior del informe; por eso los SHA citados en los registros originales del servidor (.out, run_info.txt) corresponden a commits previos a esa reescritura.
+
 - **Fecha:** cuándo el resultado entró al repo (commit). Los notebooks no guardan la fecha en
   que se ejecutaron.
 - **Unidades:** µg/m³.
@@ -38,7 +40,7 @@ se exige la ventana de 168 h completa: 25.563 casos comunes de 30.006.
 | E15 | 2026-12-02 | `08_prueba_sensibilidad` | Misma configuración, serie **sin** top-coding (valores crudos) | Las dos estaciones, 2026 | MAE / RMSE | XGB crudo: Curva 6,91 / 13,91; Museo 5,73 / 10,55 (vs. 6,84 / 13,72 y 5,66 / 10,49 con top-coding). Cambian 11 horas de la serie. | Prueba de robustez: las conclusiones no dependen del top-coding. No cambia el modelo final. |
 | E16 | 2026-12-02 | `scripts/verificar_resultados.py` (local) | Modelo guardado `models/modelo_final.joblib` (en ese momento, el reentrenado en Colab el 2026-12-02, SHA-256 `f3bdd443…`), sin reentrenar | Las dos estaciones, 2026 | MAE / RMSE | Reproduce E13 y E14 dentro de ±0,01, con los mismos casos comunes. Predicciones idénticas a las guardadas (máx. 1,4e-14). | El artefacto guardado es el de la evaluación final. |
 | E16b | 2026-12-02 | `scripts/verificar_resultados.py --modelo` (local) | Modelo del prototipo desplegado (servidor, 23/10/2026, SHA-256 `9ed0fed7…`), sin reentrenar; también con xgboost-cpu 3.2.0 | Las dos estaciones, 2026 | MAE / RMSE | Idéntico a E16: mismos casos comunes y métricas, predicciones iguales a las guardadas (máx. 1,4e-14) | Ese modelo pasa a `models/`: es el que usa el prototipo desplegado. |
-| E17 | 2026-12-02 | `scripts/servidor/verificacion_final_pm25.py` (servidor UTEC, `submit_cpu`, job 142, xgboost-cpu 3.2.0) ([detalle](servidor/20261202_181202/)) | Modelo guardado `models/modelo_final.joblib` (SHA-256 `9ed0fed7…`), sin reentrenar; `pytest` + `verificar_resultados.py` | Las dos estaciones, 2026 (commit `014d3cd`) | MAE / RMSE | Reproduce E13 y E14 dentro de ±0,01: 78.840 y 74.094 casos comunes, predicciones idénticas a las guardadas (máx. 1,4e-14). 49 de 49 pruebas (12 de 12 originales). | Evidencia del servidor para la entrega final. Responsable: grp01 (César Carballo). |
+| E17 | 2026-12-02 | `scripts/servidor/verificacion_final_pm25.py` (servidor UTEC, `submit_cpu`, job 142, xgboost-cpu 3.2.0) ([detalle](servidor/20261202_181202/)) | Modelo guardado `models/modelo_final.joblib` (SHA-256 `9ed0fed7…`), sin reentrenar; `pytest` + `verificar_resultados.py` | Las dos estaciones, 2026 (commit `45d80b0`) | MAE / RMSE | Reproduce E13 y E14 dentro de ±0,01: 78.840 y 74.094 casos comunes, predicciones idénticas a las guardadas (máx. 1,4e-14). 49 de 49 pruebas (12 de 12 originales). | Evidencia del servidor para la entrega final. Responsable: grp01 (César Carballo). |
 | S4 | 2026-12-02 | Servidor UTEC, job 141 (`submit_cpu verificacion_final_pm25.py`) ([detalle](servidor/20261202_180701_job141_fallo_permisos/)) | Ídem E17, primer intento | — | — | Falló: `PermissionError` al crear `/work/train/.repo_pm25`. Sin resultados. | Se crearon las carpetas con permisos y se relanzó (job 142). |
 
 ## Jobs del servidor de UTEC

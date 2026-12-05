@@ -461,9 +461,3 @@ TODO: falta probar el job en el servidor, con Python 3.10. Falta también la rev
 **Respuesta (resumen):** Devolvió enlaces y resúmenes de documentos
 
 **Decisión del equipo y verificación:** El equipo leyó cada fuente original y citó solo el documento primario (por ejemplo, OMS, 2021).
-
----
-
-## Pendientes
-
-- **TODO:** Actualizar la declaración de IA del informe: sacar la fila de ChatGPT y describir Gemini como búsqueda de fuentes.

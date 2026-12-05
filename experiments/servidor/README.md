@@ -4,6 +4,8 @@ La guía (apartado 4.2) pide usar el servidor en cada entrega técnica, con logs
 identificar la fecha, el usuario, la tarea y el resultado, y relacionarlos con scripts,
 configuraciones y artefactos.
 
+> **Nota:** El 05/12/2026 se reescribió el historial para eliminar datos personales de una versión anterior del informe; por eso los SHA citados en los registros originales del servidor (.out, run_info.txt) corresponden a commits previos a esa reescritura.
+
 **Cómo se lanzan los jobs en el servidor:**
 1. El script se copia a `/app/train/` en JupyterLab y se ejecuta `submit_cpu nombre_script.py`
    (o `submit_gpu`).
@@ -28,7 +30,7 @@ scripts que corrieron, en [`scripts/`](scripts/).
 | 122 | 2026-09-20 17:00:01 → 17:00:23 | Línea base del **Entregable 2**: SGD con rezagos 1, 2, 3, 24 y 48, horizonte 24, semilla 2026 | ídem | ídem | Partición `cpu`, 4 CPU, 12 GB, máx. 4 h / 22 s | OK. Backtesting 2025: SGD 10,634 / 18,652 vs. persistencia 11,211 / 23,219. Validación 2026, temporal: SGD 9,387 / 16,280 vs. persistencia 9,307 / 19,986. Espacial: SGD 7,596 / 12,233 vs. persistencia 6,208 / 15,373. | [`20260920_170006/`](20260920_170006/) |
 | 134 | 2026-09-20 21:06:01 → 21:06:09 | Repetición del job 122 (control de reproducibilidad) | ídem | ídem | Partición `cpu`, 4 CPU, 12 GB, máx. 4 h / 8 s | OK. **Resultados idénticos** al job 122: los cuatro CSV son iguales byte a byte. | [`20260920_210605/`](20260920_210605/) |
 | 141 | 2026-12-02 18:07:02 | **Verificación final**, primer intento | [`verificacion_final_pm25.py`](../../scripts/servidor/verificacion_final_pm25.py) (`submit_cpu`) | ídem | Partición `cpu`, 4 CPU, 12 GB, máx. 4 h / unos segundos | **Falló por permisos:** `PermissionError: [Errno 13] Permission denied: '/work/train/.repo_pm25'` al descargar el repo. No hubo resultados. Se crearon las carpetas como `root` con `chmod 777` y se relanzó (job 142). | [`20261202_180701_job141_fallo_permisos/`](20261202_180701_job141_fallo_permisos/) |
-| 142 | 2026-12-02 18:12:02 → 18:14:06 | **Verificación final** (entrega final): `pytest` + `scripts/verificar_resultados.py` con el modelo guardado, sin reentrenar | [`verificacion_final_pm25.py`](../../scripts/servidor/verificacion_final_pm25.py) (`submit_cpu`) | ídem | Partición `cpu`, 4 CPU, 12 GB, máx. 4 h / 2 min 4 s | **OK.** 49 de 49 pruebas (12 de 12 originales), con xgboost-cpu 3.2.0 y Python 3.10.12. Verificación: `TODO COINCIDE` (78.840 y 74.094 casos comunes, mismas métricas del informe, diferencia máxima con las predicciones guardadas 1,4e-14). Commit verificado: `014d3cd` (`main`). | [`20261202_181202/`](20261202_181202/) |
+| 142 | 2026-12-02 18:12:02 → 18:14:06 | **Verificación final** (entrega final): `pytest` + `scripts/verificar_resultados.py` con el modelo guardado, sin reentrenar | [`verificacion_final_pm25.py`](../../scripts/servidor/verificacion_final_pm25.py) (`submit_cpu`) | ídem | Partición `cpu`, 4 CPU, 12 GB, máx. 4 h / 2 min 4 s | **OK.** 49 de 49 pruebas (12 de 12 originales), con xgboost-cpu 3.2.0 y Python 3.10.12. Verificación: `TODO COINCIDE` (78.840 y 74.094 casos comunes, mismas métricas del informe, diferencia máxima con las predicciones guardadas 1,4e-14). Commit verificado: `45d80b0` (`main`). | [`20261202_181202/`](20261202_181202/) |
 
 MAE / RMSE en µg/m³. Los jobs 141 y 142 son de la **entrega final** y verifican el modelo final; los jobs 121, 122 y 134 son **históricos** del Entregable 2: no son el modelo
 final, y usan otra semilla y criterios de preprocesamiento anteriores. No se actualizan.
