@@ -1,4 +1,4 @@
-# Ejecución: 2026-12-02 15:57:29 -0300 | commit 8a12cb9 | Python 3.13.7 | Windows 11 (local)
+# Ejecución: 2026-12-02 15:57:29 -0300 | commit 709adad | Python 3.13.7 | Windows 11 (local)
 ============================= test session starts =============================
 platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
 rootdir: <repo>

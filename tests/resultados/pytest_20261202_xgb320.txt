@@ -1,4 +1,4 @@
-# Ejecución: 2026-12-02 18:02:31 -0300 | commit c289a09 | Python 3.13.7 | xgboost-cpu 3.2.0 (versión del servidor) | Windows 11 (local)
+# Ejecución: 2026-12-02 18:02:31 -0300 | commit 2bf4900 | Python 3.13.7 | xgboost-cpu 3.2.0 (versión del servidor) | Windows 11 (local)
 ============================= test session starts =============================
 platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- <venv_xgb32>\Scripts\python.exe
 rootdir: <repo>
